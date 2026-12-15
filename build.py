@@ -1,4 +1,4 @@
-"""Fills src/*.html with config.json and writes the finished site to site/.
+"""Fills src/*.html with config.json and writes the finished site to docs/.
 Empty config values show up as yellow [placeholders] so they are easy to spot."""
 import json, os, shutil, html, re, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,21 +20,28 @@ V = {
   "NAME": e(c["name"]) if c.get("name") else ph("voornaam"),
   "EMAIL_TXT": f'<a href="mailto:{e(email)}">{e(email)}</a>' if email else ph("e-mailadres"),
   "PHONE_TXT": f'<a href="tel:+{tel(phone)}">{e(phone)}</a>' if phone else ph("telefoonnummer"),
-  "MAIL_BTN": f'<a class="btn btn-deep" href="{e(mail_href)}">Mail uw jaarafrekening</a>',
-  "WA_BTN": f'<a class="btn btn-line" href="https://wa.me/{tel(wa)}?text=Hallo%2C%20ik%20wil%20graag%20een%20gratis%20check%20informatieplicht." target="_blank" rel="noopener">WhatsApp</a>' if wa else "",
+  "MAIL_BTN": f'<a class="btn" href="{e(mail_href)}">Mail uw jaarafrekening</a>',
+  "MAIL_BIG": (f'<a class="mail-big rv" href="{e(mail_href)}">{e(email.split("@")[0])}@<br>{e(email.split("@")[1])}</a>' if email and "@" in email else ph("e-mailadres")),
+  "WA_BTN": f'<a class="btn btn-2" href="https://wa.me/{tel(wa)}?text=Hallo%2C%20ik%20wil%20graag%20een%20gratis%20check%20informatieplicht." target="_blank" rel="noopener">WhatsApp</a>' if wa else "",
   "DATE": f"{t.day} {months[t.month-1]} {t.year}",
 }
-V["LOGO"] = '<a class="logo" href="index.html" aria-label="Energieplicht Alkmaar, naar de homepage"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1b5e4e"/><path d="M36 9 18 36h12l-4 19 20-29H34z" fill="#ffd24a"/></svg>Energieplicht<span>Alkmaar</span></a>'
-V["FOOTER"] = f'''<footer><div class="wrap">
-  <div class="f-top">{V["LOGO"]}<div class="legal"><a href="privacy.html">Privacy</a><a href="voorwaarden.html">Voorwaarden</a><a href="index.html#contact">Contact</a></div></div>
-  <div class="legal">
-    <span>Energieplicht Alkmaar is een handelsnaam van Hamu Distribution</span>
-    <span>{e(addr) if addr else ph("adres")}</span>
-    <span>KvK 42237506</span>
-    <span>Btw-id {e(c["btw_id"]) if c.get("btw_id") else ph("btw-id")}</span>
-    <span>{V["EMAIL_TXT"]}</span>
+V["LOGO"] = '<a class="wordmark" href="index.html" aria-label="Energieplicht Alkmaar, naar de homepage">Energieplicht Alkmaar</a>'
+CREDITS = [
+  ("De Waag met de kaasmarkt, Alkmaar", "Cornelis Johannes Steenbergh", "https://commons.wikimedia.org/wiki/File:Overzicht_Waag_met_Kaasmarkt_-_Alkmaar_-_20005723_-_RCE.jpg"),
+  ("Langestraat, Alkmaar, 1981", "Gerard Dukker", "https://commons.wikimedia.org/wiki/File:Overzicht_Langestraat_vanaf_Houttil_naar_het_westen_-_Alkmaar_-_20005610_-_RCE.jpg"),
+  ("Molen van de polder Geestmerambacht, Noord-Scharwoude", "maker onbekend", "https://commons.wikimedia.org/wiki/File:Molen_van_de_polder_Geestmerambacht_-_Noord-Scharwoude_-_20169321_-_RCE.jpg"),
+  ("Telwerk van een kWh-meter", "Asurnipal", "https://commons.wikimedia.org/wiki/File:Vorarlberger_Kraftwerke-Energy_meter_(electro)-09ASD_crop.jpg"),
+]
+credits = "; ".join(f'<a href="{u}" rel="noopener">{t}</a>, {a}' for t, a, u in CREDITS)
+V["FOOTER"] = f'''<footer class="inv"><div class="wrap">
+  <div class="f-name" aria-hidden="true">Energieplicht<br>Alkmaar</div>
+  <p class="f-places">Werkgebied: Alkmaar, Heiloo, Castricum, Bergen, Dijk en Waard en omgeving</p>
+  <nav class="f-links" aria-label="Voettekst"><a href="index.html#contact">Contact</a><a href="privacy.html">Privacy</a><a href="voorwaarden.html">Voorwaarden</a></nav>
+  <div class="f-legal">
+    <p>Energieplicht Alkmaar is een handelsnaam van Hamu Distribution · {e(addr) if addr else ph("adres")} · KvK 42237506 · Btw-id {e(c["btw_id"]) if c.get("btw_id") else ph("btw-id")} · {V["EMAIL_TXT"]}</p>
+    <p>Energieplicht Alkmaar is een onafhankelijk adviesbedrijf en niet verbonden aan RVO, de gemeente of de omgevingsdienst. De melding kunt u ook zelf doen via rvo.nl.</p>
+    <p>Foto's: {credits}. De eerste drie uit de collectie van de Rijksdienst voor het Cultureel Erfgoed, alle vier via Wikimedia Commons onder <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl" rel="noopener license">CC BY-SA 4.0</a>. Uitgesneden en in groen ingekleurd; de bewerkte foto's vallen onder dezelfde licentie.</p>
   </div>
-  <div class="disc">Energieplicht Alkmaar is een onafhankelijk adviesbedrijf en niet verbonden aan RVO, de gemeente of de omgevingsdienst. De melding kunt u ook zelf doen via rvo.nl.</div>
 </div></footer>'''
 ld = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Energieplicht Alkmaar",
       "url": "https://energieplichtalkmaar.nl/", "description": "Informatieplicht energiebesparing geregeld voor ondernemers in regio Alkmaar.",
@@ -54,6 +61,8 @@ for f in os.listdir(os.path.join(HERE, "src")):
     left = re.findall(r"\{\{\w+\}\}", s)
     assert not left, (f, left)
     open(os.path.join(out, f), "w", encoding="utf-8").write(s)
-for f in ["style.css", "favicon.svg", "manrope.woff2", "CNAME", "robots.txt", "sitemap.xml"]:
+for f in ["style.css", "favicon.svg", "unbounded.woff2", "onest.woff2", "CNAME", "robots.txt", "sitemap.xml"]:
     shutil.copy(os.path.join(HERE, f), out)
+shutil.copytree(os.path.join(HERE, "img"), os.path.join(out, "img"), dirs_exist_ok=True)
+if os.path.exists(os.path.join(out, "manrope.woff2")): os.remove(os.path.join(out, "manrope.woff2"))
 print("built", sorted(os.listdir(out)))
