@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energieplicht Alkmaar · Informatieplicht energiebesparing geregeld</title>
+<meta name="description" content="Informatieplicht energiebesparing geregeld voor ondernemers in regio Alkmaar. Gratis check, rondgang op locatie en melding bij RVO namens u. Vaste prijs vanaf €249 per locatie.">
+<link rel="canonical" href="https://energieplichtalkmaar.nl/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<meta property="og:title" content="Energieplicht Alkmaar · Informatieplicht energiebesparing geregeld">
+<meta property="og:description" content="Gratis check, rondgang op locatie en melding bij RVO namens u. Vaste prijs, regio Alkmaar.">
+<meta property="og:url" content="https://energieplichtalkmaar.nl/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+{{JSONLD}}
+</head>
+<body>
+
+<div class="strip"><div class="wrap">
+  <strong>Melding over 2023 vergeten?</strong> De deadline was 1 december 2023, maar u kunt nog steeds melden. Ik regel het snel voor u. <a href="#contact">Gratis check aanvragen</a>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><img src="favicon.svg" alt="">Energieplicht Alkmaar</a>
+  <nav class="nav">
+    <a href="#check">Geldt het voor mij?</a>
+    <a href="#werkwijze">Werkwijze</a>
+    <a href="#prijzen">Prijzen</a>
+    <a href="#vragen">Vragen</a>
+    <a class="btn btn-primary btn-sm" href="#contact">Gratis check</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Informatieplicht energiebesparing · regio Alkmaar</p>
+    <h1>Uw energiemelding bij RVO, geregeld zonder gedoe.</h1>
+    <p class="lead">Verbruikt uw bedrijf veel stroom of gas? Dan moet u elke 4 jaar bij RVO melden welke energiebesparende maatregelen u heeft genomen. Ik check gratis of het voor u geldt, kom langs en dien de melding namens u in.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#contact">Gratis check aanvragen</a>
+      <a class="btn btn-ghost" href="#check">Geldt het voor mij?</a>
+    </div>
+    <ul class="ticks">
+      <li>Vaste prijs per locatie, geen verrassingen</li>
+      <li>U heeft geen eHerkenning nodig</li>
+      <li>Lokaal: Alkmaar, Heiloo, Castricum, Bergen, Dijk en Waard en omgeving</li>
+    </ul>
+  </div>
+  <aside class="hero-card">
+    <h2>Introductieprijs</h2>
+    <p>Voor de eerste 10 klanten</p>
+    <div class="price-big">€249 <small>per locatie, excl. btw</small></div>
+    <div class="was">Daarna €299. Alles inbegrepen.</div>
+    <ul>
+      <li>Check of de plicht voor u geldt</li>
+      <li>Rondgang op uw locatie (± 1 uur)</li>
+      <li>Melding bij RVO namens u</li>
+      <li>Rapport met uw actiepunten</li>
+    </ul>
+    <a class="btn" href="#contact">Plek reserveren</a>
+  </aside>
+</div></section>
+
+<section class="alt" id="check"><div class="wrap grid-2">
+  <div>
+    <h2>Geldt de informatieplicht voor u?</h2>
+    <p class="sub">Pak de jaarafrekening van uw energieleverancier erbij en vul het verbruik van één locatie in.</p>
+    <div class="facts">
+      <div class="fact"><b>50k</b><p><strong>50.000 kWh stroom</strong> of meer per jaar, op één locatie. Zonnestroom die u zelf opwekt en gebruikt telt ook mee.</p></div>
+      <div class="fact"><b>25k</b><p><strong>25.000 m³ aardgas</strong> (of evenveel energie uit andere brandstoffen) of meer per jaar.</p></div>
+      <div class="fact"><b>4 jr</b><p>Geldt een van beide? Dan meldt u <strong>elke 4 jaar</strong> bij RVO. De vorige ronde was over 2023, de volgende moet uiterlijk <strong>1 december 2027</strong> binnen zijn.</p></div>
+    </div>
+  </div>
+  <div class="check" aria-live="polite">
+    <div class="row">
+      <div>
+        <label for="kwh">Stroom per jaar</label>
+        <input id="kwh" type="number" inputmode="numeric" min="0" placeholder="bijv. 62000">
+        <div class="hint">in kWh</div>
+      </div>
+      <div>
+        <label for="gas">Gas per jaar</label>
+        <input id="gas" type="number" inputmode="numeric" min="0" placeholder="bijv. 18000">
+        <div class="hint">in m³</div>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="checkBtn" type="button">Check</button>
+    <div class="result" id="result"></div>
+    <p class="hint" style="margin-top:14px">Dit is een snelle indicatie. Er zijn uitzonderingen, bijvoorbeeld voor laadpalen en een woning op dezelfde meter. In de gratis check kijk ik het precies na.</p>
+  </div>
+</div></section>
+
+<section id="werkwijze"><div class="wrap">
+  <h2>Zo werkt het</h2>
+  <p class="sub">U levert een paar gegevens aan, ik doe de rest. Meestal bent u er in één bezoek vanaf.</p>
+  <div class="grid-4">
+    <div class="card"><span class="step-n">1</span><h3>Gratis check</h3><p>Stuur de jaarafrekening van stroom en gas. Binnen één werkdag hoort u of de plicht voor u geldt.</p></div>
+    <div class="card"><span class="step-n">2</span><h3>Rondgang</h3><p>Ik kom ongeveer een uur langs. Samen lopen we de erkende maatregelen van RVO door: verlichting, verwarming, koeling, isolatie en meer.</p></div>
+    <div class="card"><span class="step-n">3</span><h3>Melding</h3><p>U tekent een machtiging. Daarmee dien ik de melding namens u in via eLoket van RVO.</p></div>
+    <div class="card"><span class="step-n">4</span><h3>Rapport</h3><p>U krijgt een helder overzicht: wat al in orde is, wat u nog moet doen en wat dat oplevert.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="voor-wie"><div class="wrap grid-2">
+  <div>
+    <h2>Voor wie?</h2>
+    <p class="sub" style="margin-bottom:0">Vooral bedrijven met koeling, ovens, verwarming of lange openingstijden komen boven de grens. Bijvoorbeeld:</p>
+  </div>
+  <ul class="ticks" style="font-size:17px;align-content:center;grid-template-columns:1fr 1fr">
+    <li>Supermarkten en slagers</li><li>Bakkerijen</li>
+    <li>Restaurants en hotels</li><li>Garages en werkplaatsen</li>
+    <li>Sportscholen en zwembaden</li><li>Kantoren en praktijken</li>
+    <li>Kwekers en loodsen</li><li>Winkels met koeling</li>
+  </ul>
+</div></section>
+
+<section id="prijzen"><div class="wrap">
+  <h2>Prijzen</h2>
+  <p class="sub">Vaste prijs per locatie. Alles inbegrepen: check, rondgang, melding en rapport. Prijzen zijn exclusief 21% btw.</p>
+  <div class="prices">
+    <div class="price">
+      <h3>Gratis check</h3>
+      <div class="amt">€0</div>
+      <p>Weet binnen één werkdag waar u staat.</p>
+      <ul><li>Stuur uw jaarafrekening</li><li>Uitslag per locatie</li><li>Geen verplichting</li></ul>
+      <a class="btn btn-ghost" href="#contact">Check aanvragen</a>
+    </div>
+    <div class="price hl">
+      <span class="badge">Nu: melding 2023 te laat</span>
+      <h3>Melding over 2023</h3>
+      <div class="amt">€249 <small>per locatie</small></div>
+      <p>Introductieprijs voor de eerste 10 klanten, daarna €299.</p>
+      <ul><li>Rondgang op locatie</li><li>Melding via eLoket namens u</li><li>Rapport met actiepunten</li><li>Volgende ronde voor €249</li></ul>
+      <a class="btn btn-primary" href="#contact">Direct regelen</a>
+    </div>
+    <div class="price">
+      <h3>Melding 2027</h3>
+      <div class="amt">€349 <small>per locatie</small></div>
+      <p>Deadline 1 december 2027. Klant van de 2023-melding? Dan betaalt u €249.</p>
+      <ul><li>Nu al plek reserveren</li><li>Indienen zodra RVO het nieuwe formulier opent (verwacht voorjaar 2027)</li><li>Geen last-minute stress</li></ul>
+      <a class="btn btn-ghost" href="#contact">Reserveren</a>
+    </div>
+  </div>
+  <p class="extras">Extra locatie: €149 · Spoed (met voorrang ingepland): + €100</p>
+</div></section>
+
+<section class="alt" id="over"><div class="wrap about">
+  {{PHOTO}}
+  <div>
+    <h2>Lokaal en onafhankelijk</h2>
+    <p>Ik ben {{NAME}}, zelfstandig adviseur uit de regio. Ik help ondernemers rond Alkmaar om de informatieplicht energiebesparing goed en snel af te ronden, zodat u geen brief van de omgevingsdienst krijgt en precies weet welke maatregelen u nog moet nemen.</p>
+    <p style="color:var(--muted);font-size:15.5px">Energieplicht Alkmaar is een onafhankelijk bedrijf. Ik werk niet voor RVO, de gemeente of de omgevingsdienst. U kunt de melding ook zelf gratis doen via rvo.nl; ik neem u het uitzoekwerk uit handen.</p>
+  </div>
+</div></section>
+
+<section id="vragen"><div class="wrap faq">
+  <h2>Veelgestelde vragen</h2>
+  <p class="sub">Staat uw vraag er niet tussen? Stuur gerust een bericht.</p>
+  <details><summary>Ik ben de melding over 2023 vergeten. Wat nu?</summary><p>De deadline was 1 december 2023, maar u kunt de melding nog steeds indienen. Doe dat liefst zo snel mogelijk: de omgevingsdienst controleert of bedrijven gemeld hebben en kan handhaven. Heeft u al een brief gekregen? Neem dan meteen contact op, dan plan ik u met voorrang in.</p></details>
+  <details><summary>Wat moet ik klaarleggen?</summary><p>De jaarafrekening van stroom en gas, en uw KvK-nummer. Tijdens de rondgang wil ik graag de meterkast, de verwarming en eventuele koeling zien.</p></details>
+  <details><summary>Heb ik eHerkenning nodig?</summary><p>Nee. U tekent een machtiging en ik dien de melding in met mijn eigen eHerkenning.</p></details>
+  <details><summary>Moet ik de maatregelen ook echt uitvoeren?</summary><p>Ja. Naast de meldplicht geldt de energiebesparingsplicht: maatregelen die zich binnen 5 jaar terugverdienen moet u nemen. In het rapport staat welke dat voor uw locatie zijn.</p></details>
+  <details><summary>Ik huur mijn pand. Wie moet melden?</summary><p>Dat hangt van de situatie af; vaak is het de ondernemer die het pand gebruikt. In de gratis check zoek ik uit wie er moet melden.</p></details>
+  <details><summary>Ik heb meerdere vestigingen.</summary><p>De grens geldt per locatie. Voor elke locatie die erboven zit, doet u een aparte melding. Een extra locatie kost €149.</p></details>
+  <details><summary>Bent u van RVO of de gemeente?</summary><p>Nee. Energieplicht Alkmaar is een zelfstandig adviesbedrijf en niet verbonden aan RVO, de omgevingsdienst of de overheid.</p></details>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="contact">
+    <div>
+      <h2>Vraag uw gratis check aan</h2>
+      <p>Stuur een foto of pdf van uw jaarafrekening van stroom en gas, met uw naam en telefoonnummer. Binnen één werkdag hoort u of de informatieplicht voor u geldt.</p>
+      <div class="cta-row" style="margin:22px 0 0">
+        {{MAIL_BTN}}
+        {{WA_BTN}}
+      </div>
+    </div>
+    <dl>
+      <div><dt>E-mail</dt><dd>{{EMAIL_TXT}}</dd></div>
+      <div><dt>Telefoon</dt><dd>{{PHONE_TXT}}</dd></div>
+      <div><dt>Werkgebied</dt><dd>Alkmaar, Heiloo, Castricum, Bergen, Dijk en Waard, Langedijk en omgeving</dd></div>
+    </dl>
+  </div>
+</div></section>
+</main>
+
+{{FOOTER}}
+
+<script>
+(function(){
+  var b=document.getElementById('checkBtn'),r=document.getElementById('result');
+  function n(id){var v=parseFloat(String(document.getElementById(id).value).replace(/[.\s]/g,'').replace(',','.'));return isNaN(v)?0:v;}
+  function go(){
+    var k=n('kwh'),g=n('gas');
+    r.className='result show';
+    if(!k&&!g){r.className+=' maybe';r.textContent='Vul het verbruik van stroom, gas of allebei in.';return;}
+    if(k>=50000||g>=25000){r.className+=' yes';r.innerHTML='<strong>De informatieplicht geldt waarschijnlijk voor u.</strong> Heeft u over 2023 nog niet gemeld? Dan is het verstandig dat snel te doen. <a href="#contact">Vraag de gratis check aan.</a>';}
+    else if(k>=40000||g>=20000){r.className+=' maybe';r.innerHTML='<strong>U zit dicht bij de grens.</strong> Eigen zonnestroom of een ander jaar kan het verschil maken. <a href="#contact">Laat het gratis nakijken.</a>';}
+    else{r.className+=' no';r.innerHTML='<strong>Waarschijnlijk geldt de plicht niet voor u.</strong> Twijfelt u, of heeft u meerdere locaties? <a href="#contact">Stuur gerust uw jaarafrekening.</a>';}
+  }
+  b.addEventListener('click',go);
+  ['kwh','gas'].forEach(function(id){document.getElementById(id).addEventListener('keydown',function(e){if(e.key==='Enter')go();});});
+})();
+</script>
+</body>
+</html>
