@@ -25,6 +25,11 @@ V = {
   "DATE": f"{t.day} {months[t.month-1]} {t.year}",
 }
 V["LOGO"] = '<a class="wordmark" href="index.html" aria-label="Energieplicht Alkmaar, naar de homepage">Energieplicht Alkmaar</a>'
+CREDITS = ('Foto\'s: <a href="https://commons.wikimedia.org/wiki/File:Alkmaar,_Oude_Gracht_92tm124_met_RM7355%2B6_IMG_3522_2024-06-24_16.23.jpg" rel="noopener">gracht</a> en '
+           '<a href="https://commons.wikimedia.org/wiki/File:Alkmaar,_de_Accijnstoren_RM7177_IMG_3546_2024-06-24_16.49.jpg" rel="noopener">Accijnstoren</a> in Alkmaar door Michielverbeek, '
+           'via Wikimedia Commons onder <a href="https://creativecommons.org/licenses/by/4.0/deed.nl" rel="license noopener">CC BY 4.0</a>, bijgesneden. '
+           '<a href="https://www.pexels.com/photo/row-of-electricity-meters-11924298/" rel="noopener">Meters</a> en '
+           '<a href="https://www.pexels.com/photo/artisan-bakery-interior-with-freshly-baked-bread-29380155/" rel="noopener">bakkerij</a> via Pexels.')
 V["FOOTER"] = f'''<footer class="inv"><div class="wrap">
   <div class="f-name" aria-hidden="true">Energieplicht<br>Alkmaar</div>
   <p class="f-places">Werkgebied: Alkmaar, Heiloo, Castricum, Bergen, Dijk en Waard en omgeving</p>
@@ -32,6 +37,7 @@ V["FOOTER"] = f'''<footer class="inv"><div class="wrap">
   <div class="f-legal">
     <p>Energieplicht Alkmaar is een handelsnaam van Hamu Distribution · {e(addr) if addr else ph("adres")} · KvK 42237506 · Btw-id {e(c["btw_id"]) if c.get("btw_id") else ph("btw-id")} · {V["EMAIL_TXT"]}</p>
     <p>Energieplicht Alkmaar is een onafhankelijk adviesbedrijf en niet verbonden aan RVO, de gemeente of de omgevingsdienst. De melding kunt u ook zelf doen via rvo.nl.</p>
+    <p>{CREDITS}</p>
   </div>
 </div></footer>'''
 ld = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Energieplicht Alkmaar",
@@ -55,5 +61,6 @@ for f in os.listdir(os.path.join(HERE, "src")):
 for f in ["style.css", "favicon.svg", "unbounded.woff2", "onest.woff2", "CNAME", "robots.txt", "sitemap.xml"]:
     shutil.copy(os.path.join(HERE, f), out)
 shutil.rmtree(os.path.join(out, "img"), ignore_errors=True)
+shutil.copytree(os.path.join(HERE, "img"), os.path.join(out, "img"))
 if os.path.exists(os.path.join(out, "manrope.woff2")): os.remove(os.path.join(out, "manrope.woff2"))
 print("built", sorted(os.listdir(out)))
