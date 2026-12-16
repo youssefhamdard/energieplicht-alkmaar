@@ -1,6 +1,6 @@
 """Fills src/*.html with config.json and writes the finished site to docs/.
 Empty config values show up as yellow [placeholders] so they are easy to spot."""
-import json, os, shutil, html, re, datetime
+import json, os, shutil, html, re, datetime, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 c = json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
 e = lambda s: html.escape(s or "")
@@ -62,11 +62,16 @@ if email: jl = jl.replace(email, email.replace("@", "\\u0040"))
 V["JSONLD"] = '<script type="application/ld+json">' + jl + "</script>"
 
 out = os.path.join(HERE, "docs"); os.makedirs(out, exist_ok=True)
+# Every build stamps CSS and JS links with a short fingerprint of the file, so a visitor never
+# combines a new page with an old cached style sheet or script.
+ver = lambda p: hashlib.md5(open(os.path.join(HERE, p), "rb").read()).hexdigest()[:8]
+assets = ["style.css"] + ["js/" + j for j in sorted(os.listdir(os.path.join(HERE, "js"))) if j.endswith(".js")]
 for f in os.listdir(os.path.join(HERE, "src")):
     s = open(os.path.join(HERE, "src", f), encoding="utf-8").read()
     for k, v in V.items(): s = s.replace("{{" + k + "}}", v)
     left = re.findall(r"\{\{\w+\}\}", s)
     assert not left, (f, left)
+    for a in assets: s = s.replace('"' + a + '"', '"' + a + "?v=" + ver(a) + '"')
     open(os.path.join(out, f), "w", encoding="utf-8").write(s)
 for f in ["style.css", "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "unbounded.woff2", "onest.woff2", "CNAME", "robots.txt"]:
     shutil.copy(os.path.join(HERE, f), out)
