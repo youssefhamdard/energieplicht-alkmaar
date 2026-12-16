@@ -1,6 +1,7 @@
 """Fills src/*.html with config.json and writes the finished site to docs/.
 Empty config values show up as yellow [placeholders] so they are easy to spot."""
 import json, os, shutil, html, re, datetime, hashlib
+from urllib.parse import quote
 HERE = os.path.dirname(os.path.abspath(__file__))
 c = json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
 e = lambda s: html.escape(s or "")
@@ -18,19 +19,21 @@ email, phone, wa = c.get("email"), c.get("phone"), c.get("whatsapp") or c.get("p
 gc = (c.get("goatcounter") or "").strip()  # GoatCounter code, e.g. "energieplichtalkmaar"; empty = no analytics
 months = "januari februari maart april mei juni juli augustus september oktober november december".split()
 t = datetime.date.today()
-mail_href = f"{ob('mailto:' + email)}?subject=Gratis%20check%20informatieplicht" if email else "#contact"
+mail_body = "Hallo,\r\n\r\nIk wil graag een gratis check voor de informatieplicht.\r\nMijn jaarafrekening zit als bijlage bij deze mail.\r\n\r\nNaam:\r\nBedrijf:\r\nTelefoon:\r\n"
+mail_href = f"{ob('mailto:' + email)}?subject=Gratis%20check%20informatieplicht&amp;body={quote(mail_body)}" if email else "#contact"
 addr = ", ".join(x for x in [c.get("street"), c.get("postcode_city")] if x)
 V = {
   "EMAIL_TXT": f'<a href="{ob("mailto:" + email)}">{ob(email)}</a>' if email else ph("e-mailadres"),
   "PHONE_TXT": f'<a href="tel:+{tel(phone)}">{e(phone)}</a>' if phone else ph("telefoonnummer"),
   "MAIL_BTN": f'<a class="btn" href="{mail_href}">Mail uw jaarafrekening</a>',
   "MAIL_BIG": (f'<a class="mail-big rv" href="{mail_href}">{ob(email.split("@")[0])}&#64;<br>{ob(email.split("@")[1])}</a>' if email and "@" in email else ph("e-mailadres")),
-  "WA_BTN": f'<a class="btn btn-2" href="https://wa.me/{tel(wa)}?text=Hallo%2C%20ik%20wil%20graag%20een%20gratis%20check%20informatieplicht." target="_blank" rel="noopener">WhatsApp</a>' if wa else "",
+  "WA_BTN": f'<a class="btn btn-2" href="https://wa.me/{tel(wa)}?text=Hallo%2C%20ik%20wil%20graag%20een%20gratis%20check%20voor%20de%20informatieplicht." target="_blank" rel="noopener">WhatsApp</a>' if wa else "",
   "DATE": f"{t.day} {months[t.month-1]} {t.year}",
+  "WA_INLINE": f'<a href="https://wa.me/{tel(wa)}?text=Hallo%2C%20ik%20wil%20graag%20een%20gratis%20check%20voor%20de%20informatieplicht." target="_blank" rel="noopener">{e(wa)}</a>' if wa else "",
   "ANALYTICS": (f'<script data-goatcounter="https://{e(gc)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if gc else ""),
   "SITE_PRIVACY": ("Deze website gebruikt geen cookies. Wij tellen bezoeken met GoatCounter. Dat werkt zonder cookies, en wij kunnen niet zien wie u bent. "
                    if gc else "Deze website gebruikt geen cookies en geen trackers. ")
-                  + "De snelle check op de homepage rekent alleen in uw eigen browser; wat u invult wordt niet naar ons verstuurd.",
+                  + "De snelle check op de homepage rekent alleen in uw eigen browser. Wat u daar invult, krijgen wij alleen als u het zelf in uw mail of WhatsApp-bericht naar ons stuurt.",
 }
 V["LOGO"] = '<a class="wordmark" href="index.html" aria-label="Energieplicht Alkmaar, naar de homepage">Energieplicht Alkmaar</a>'
 CREDITS = ('Foto\'s: <a href="https://commons.wikimedia.org/wiki/File:Alkmaar,_Oude_Gracht_92tm124_met_RM7355%2B6_IMG_3522_2024-06-24_16.23.jpg" rel="noopener">gracht</a> en '

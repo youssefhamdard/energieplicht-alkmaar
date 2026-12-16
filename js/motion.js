@@ -46,11 +46,19 @@
     /* Screen readers and search engines get the real figure, never the 0 the animation starts from. */
     const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = el.textContent;
     el.before(sr); el.setAttribute('aria-hidden', 'true');
+    const fin = el.textContent;
     const out = () => { el.textContent = Math.round(o.v).toLocaleString('nl-NL'); };
     out();
-    return () => G.to(o, { v: to, duration: to > 100 ? 1.8 : 1.1, ease: 'power3.out', onUpdate: out,
-      scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+    return { el, fin, out, run: () => G.to(o, { v: to, duration: to > 100 ? 1.8 : 1.1, ease: 'power3.out', onUpdate: out,
+      scrollTrigger: { trigger: el, start: 'top 92%', once: true } }) };
   });
+  /* Hold each final width while counting, so the words next to a number never shift.
+     Measured once the fonts are in: all writes first, then all reads, so the page lays out only once. */
+  const lockCounters = () => {
+    counters.forEach(c => { c.el.style.display = 'inline-block'; c.el.textContent = c.fin; });
+    const w = counters.map(c => c.el.getBoundingClientRect().width);
+    counters.forEach((c, i) => { c.el.style.minWidth = w[i] + 'px'; c.out(); c.run(); });
+  };
 
   const start = () => {
     /* Hero: the headline rises letter by letter out of its own line. */
@@ -85,7 +93,7 @@
         .from(big.firstChild, { yPercent: 110, duration: 1, ease }, 0.25)
         .from(li.querySelectorAll('h3, p:not(.big)'), { y: 20, opacity: 0, duration: 0.9, ease, stagger: 0.08 }, 0.4);
     });
-    counters.forEach(c => c());
+    lockCounters();
 
     /* How it goes: each step slides in from the left, a little further each time. */
     document.querySelectorAll('.stair li').forEach((li, i) => {
