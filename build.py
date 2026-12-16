@@ -57,7 +57,21 @@ if c.get("postcode_city"):
     m = re.match(r"(\d{4}\s?[A-Z]{2})\s+(.+)", c["postcode_city"])
     pc, city = (m.group(1), m.group(2)) if m else ("", c["postcode_city"])
     ld["address"] = {"@type": "PostalAddress", "streetAddress": c.get("street", ""), "postalCode": pc, "addressLocality": city, "addressCountry": "NL"}
-jl = json.dumps(ld, ensure_ascii=False)
+# Prices as offers, so search engines and AI answers quote the same figures as the price table.
+ld["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "Informatieplicht energiebesparing", "itemListElement": [
+    {"@type": "Offer", "name": n, "description": d, "price": pr, "priceCurrency": "EUR",
+     "priceSpecification": {"@type": "UnitPriceSpecification", "price": pr, "priceCurrency": "EUR", "valueAddedTaxIncluded": False}}
+    for n, d, pr in [("Gratis check", "Binnen één werkdag weet u of de informatieplicht voor u geldt.", "0"),
+                     ("Melding over 2023", "Rondgang op locatie, melding via eLoket namens u en een rapport met actiepunten, per locatie.", "249"),
+                     ("Melding 2027", "Melding voor de ronde van 2027, per locatie.", "349"),
+                     ("Extra locatie", "Elke extra locatie.", "149")]]}
+# The visible questions on the homepage, also as FAQPage markup (describes the page for search engines and AI tools).
+src_index = open(os.path.join(HERE, "src", "index.html"), encoding="utf-8").read()
+strip = lambda x: html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
+faq = [{"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}}
+       for q, a in re.findall(r"<details[^>]*><summary>(.*?)<svg.*?</summary><p>(.*?)</p></details>", src_index, re.S)]
+graph = [ld] + ([{"@type": "FAQPage", "mainEntity": faq}] if faq else [])
+jl = json.dumps({"@context": "https://schema.org", "@graph": [{k: v for k, v in x.items() if k != "@context"} for x in graph]}, ensure_ascii=False)
 if email: jl = jl.replace(email, email.replace("@", "\\u0040"))
 V["JSONLD"] = '<script type="application/ld+json">' + jl + "</script>"
 
@@ -73,7 +87,7 @@ for f in os.listdir(os.path.join(HERE, "src")):
     assert not left, (f, left)
     for a in assets: s = s.replace('"' + a + '"', '"' + a + "?v=" + ver(a) + '"')
     open(os.path.join(out, f), "w", encoding="utf-8").write(s)
-for f in ["style.css", "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "unbounded.woff2", "onest.woff2", "CNAME", "robots.txt"]:
+for f in ["style.css", "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "unbounded.woff2", "onest.woff2", "CNAME", "robots.txt", "llms.txt"]:
     shutil.copy(os.path.join(HERE, f), out)
 for d in ["img", "js"]:
     shutil.rmtree(os.path.join(out, d), ignore_errors=True)
