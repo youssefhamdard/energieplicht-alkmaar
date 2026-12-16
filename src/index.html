@@ -15,21 +15,22 @@
 <meta property="og:title" content="Energieplicht Alkmaar · Informatieplicht energiebesparing geregeld">
 <meta property="og:description" content="Gratis check, rondgang op locatie en melding bij RVO namens u. Vaste prijs, regio Alkmaar.">
 <meta property="og:url" content="https://energieplichtalkmaar.nl/">
-<meta property="og:image" content="https://energieplichtalkmaar.nl/img/waag.jpg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
 {{JSONLD}}
 </head>
 <body>
 <a class="skip" href="#check">Naar de inhoud</a>
-<header class="hero">
-  <figure class="hero-photo"><img src="img/waag.jpg" width="1600" height="1336" alt="Historische foto van de Waag en de kaasmarkt in Alkmaar" fetchpriority="high"></figure>
+<header class="hero inv">
+  <div class="topbar">
+  <p class="tag">Onafhankelijk adviseur, regio Alkmaar</p>
   <nav class="nav" aria-label="Hoofdmenu">
     <a href="#check">Geldt het?</a>
     <a href="#werkwijze">Werkwijze</a>
-    <a href="#prijs">Prijs</a>
+    <a href="#prijs">Prijzen</a>
     <a href="#vragen">Vragen</a>
   </nav>
+  </div>
   <div class="hero-band">
     <h1 class="name"><span class="l1">Energieplicht</span><span class="l2">Alkmaar</span></h1>
     <div class="hero-row">
@@ -50,7 +51,6 @@
         <p class="rv" style="--d:3"><b>25.000</b><span>m³ aardgas per jaar, of evenveel energie uit andere brandstoffen</span></p>
       </div>
       <p class="rv">Zonnestroom die u zelf opwekt en gebruikt telt mee. Elke 4 jaar meldt u opnieuw.</p>
-      <figure class="pic rv"><img src="img/meter.jpg" width="868" height="740" loading="lazy" alt="Telwerk van een elektriciteitsmeter in kWh"></figure>
     </div>
     <form class="calc rv" style="--d:2" onsubmit="return false" aria-labelledby="calc-title">
       <h3 id="calc-title">Snelle check</h3>
@@ -87,12 +87,11 @@
 
 <section class="who">
   <div class="wrap">
-    <figure class="pic rv"><img src="img/langestraat.jpg" width="960" height="958" loading="lazy" alt="Winkelend publiek in de Langestraat in Alkmaar, 1981"></figure>
     <div>
       <h2 class="rv">Voor wie</h2>
       <p class="lead rv" style="--d:1">Bedrijven met koeling, ovens of lange openingstijden komen snel boven de grens.</p>
-      <p class="rv" style="--d:2">Supermarkten, slagers, bakkerijen, restaurants, hotels, garages, werkplaatsen, sportscholen, zwembaden, kantoren, praktijken, kwekers, loodsen en winkels met koeling.</p>
     </div>
+    <ul class="trades"><li class="rv" style="--d:0">Supermarkten</li><li class="rv" style="--d:1">Slagers</li><li class="rv" style="--d:2">Bakkerijen</li><li class="rv" style="--d:3">Restaurants</li><li class="rv" style="--d:0">Hotels</li><li class="rv" style="--d:1">Garages</li><li class="rv" style="--d:2">Werkplaatsen</li><li class="rv" style="--d:3">Sportscholen</li><li class="rv" style="--d:0">Zwembaden</li><li class="rv" style="--d:1">Kantoren</li><li class="rv" style="--d:2">Praktijken</li><li class="rv" style="--d:3">Kwekers</li><li class="rv" style="--d:0">Loodsen</li><li class="rv" style="--d:1">Winkels met koeling</li></ul>
   </div>
 </section>
 
@@ -112,31 +111,34 @@
 <section class="price" id="prijs">
   <div class="wrap">
     <h2 class="rv">Vaste prijs, vanaf €249</h2>
-    <p class="lead rv" style="--d:1">Check, rondgang, melding en rapport zitten er allemaal in.</p>
-    <table class="lineup">
-      <tr class="rv"><th scope="row">Gratis check</th><td>€0</td></tr>
-      <tr class="rv" style="--d:1"><th scope="row">Melding over 2023</th><td>€249 per locatie voor de eerste 10 klanten, daarna €299</td></tr>
-      <tr class="rv" style="--d:2"><th scope="row">Melding 2027</th><td>€249 als ik uw melding over 2023 deed, anders €349. U kunt nu al een plek reserveren.</td></tr>
-      <tr class="rv" style="--d:3"><th scope="row">Extra locatie</th><td>€149</td></tr>
-      <tr class="rv" style="--d:4"><th scope="row">Spoed</th><td>+ €100, met voorrang ingepland</td></tr>
+    <p class="lead rv" style="--d:1">Kies wat u nodig heeft. Klik op een regel en uw keuze staat meteen in uw mail of WhatsApp-bericht.</p>
+    <table class="prices">
+      <caption>Prijzen exclusief 21% btw</caption>
+      <thead><tr><th scope="col">Dienst</th><th scope="col">Wat u krijgt</th><th scope="col" class="num">Prijs</th><th scope="col"><span class="sr">Kiezen</span></th></tr></thead>
+      <tbody>
+        <tr class="rv" style="--d:0" data-pkg="Gratis check"><th scope="row">Gratis check</th><td class="desc">Binnen één werkdag weet u of de plicht voor u geldt.</td><td class="num">€0</td><td class="go"><a class="pick" href="#contact" data-pkg="Gratis check">Kiezen</a></td></tr>
+        <tr class="rv" style="--d:1" data-pkg="Melding over 2023"><th scope="row">Melding over 2023</th><td class="desc">Rondgang op locatie, melding via eLoket namens u en een rapport met actiepunten. Introductieprijs voor de eerste 10 klanten, daarna €299.</td><td class="num">€249<small>per locatie</small></td><td class="go"><a class="pick" href="#contact" data-pkg="Melding over 2023">Kiezen</a></td></tr>
+        <tr class="rv" style="--d:2" data-pkg="Melding 2027"><th scope="row">Melding 2027</th><td class="desc">Nu een plek reserveren. Ik dien in zodra RVO het nieuwe formulier opent (verwacht voorjaar 2027). €249 als ik uw melding over 2023 deed.</td><td class="num">€349<small>per locatie</small></td><td class="go"><a class="pick" href="#contact" data-pkg="Melding 2027">Kiezen</a></td></tr>
+        <tr class="rv" style="--d:3" data-pkg="Extra locatie"><th scope="row">Extra locatie</th><td class="desc">Voor elke extra locatie die boven de grens zit.</td><td class="num">€149<small>per locatie</small></td><td class="go"><a class="pick" href="#contact" data-pkg="Extra locatie">Kiezen</a></td></tr>
+        <tr class="rv" style="--d:4" data-pkg="Spoed"><th scope="row">Spoed</th><td class="desc">Met voorrang ingepland, bijvoorbeeld als u al een brief kreeg.</td><td class="num">+ €100</td><td class="go"><a class="pick" href="#contact" data-pkg="Spoed">Kiezen</a></td></tr>
+      </tbody>
     </table>
-    <p class="small">Alle prijzen zijn exclusief 21% btw.</p>
-    <a class="btn" href="#contact">Gratis check aanvragen</a>
   </div>
 </section>
 
 <section class="about" id="over">
   <div class="wrap">
-    <figure class="pic rv"><img src="img/molen.jpg" width="855" height="1130" loading="lazy" alt="Poldermolen van de Geestmerambacht bij Noord-Scharwoude, historische foto"></figure>
     <div>
       <h2 class="rv">Over mij</h2>
-      <p class="lead rv" style="--d:1">Ik ben {{NAME}}, zelfstandig adviseur uit Noord-Scharwoude. Ik help ondernemers rond Alkmaar om de informatieplicht goed en snel af te ronden, zodat u precies weet welke maatregelen u nog moet nemen.</p>
       <dl class="facts">
-        <div class="rv"><dt>Ik kom bij u langs</dt><dd>Geen formulieren op afstand. We lopen het samen door op uw locatie.</dd></div>
-        <div class="rv" style="--d:1"><dt>Duidelijke taal</dt><dd>Een rapport dat u begrijpt, met wat u nog moet doen.</dd></div>
-        <div class="rv" style="--d:2"><dt>Ook voor 2027</dt><dd>Ik herinner u op tijd aan de volgende ronde.</dd></div>
+        <div class="rv" style="--d:1"><dt>Ik kom bij u langs</dt><dd>Geen formulieren op afstand. We lopen het samen door op uw locatie.</dd></div>
+        <div class="rv" style="--d:2"><dt>Duidelijke taal</dt><dd>Een rapport dat u begrijpt, met wat u nog moet doen.</dd></div>
+        <div class="rv" style="--d:3"><dt>Ook voor 2027</dt><dd>Ik herinner u op tijd aan de volgende ronde.</dd></div>
       </dl>
-      <p class="rv">Energieplicht Alkmaar is onafhankelijk en werkt niet voor RVO, de gemeente of de omgevingsdienst. U kunt de melding ook zelf gratis doen via rvo.nl. Ik neem u het uitzoekwerk uit handen.</p>
+    </div>
+    <div>
+      <p class="lead rv">Ik ben {{NAME}}, zelfstandig adviseur uit Noord-Scharwoude. Ik help ondernemers rond Alkmaar om de informatieplicht goed en snel af te ronden, zodat u precies weet welke maatregelen u nog moet nemen.</p>
+      <p class="rv" style="--d:1">Energieplicht Alkmaar is onafhankelijk en werkt niet voor RVO, de gemeente of de omgevingsdienst. U kunt de melding ook zelf gratis doen via rvo.nl. Ik neem u het uitzoekwerk uit handen.</p>
     </div>
   </div>
 </section>
@@ -164,6 +166,7 @@
     <h2 class="rv">Gratis check aanvragen</h2>
     <p class="lead rv" style="--d:1">Stuur een foto of pdf van uw jaarafrekening van stroom en gas, met uw naam en telefoonnummer. Binnen één werkdag hoort u of de informatieplicht voor u geldt.</p>
     {{MAIL_BIG}}
+    <p class="choice" id="choice" hidden>Uw keuze: <b></b>. <a href="#prijs">Wijzigen</a></p>
     <div class="cta rv">{{MAIL_BTN}}{{WA_BTN}}</div>
     <dl class="rv">
       <div><dt>Telefoon en WhatsApp</dt><dd>{{PHONE_TXT}}</dd></div>
@@ -177,6 +180,15 @@
 {
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' }) : null;
 document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+const pickLinks = document.querySelectorAll('a.pick');
+const choose = pkg => {
+  document.querySelectorAll('.prices tbody tr').forEach(tr => tr.classList.toggle('on', tr.dataset.pkg === pkg));
+  document.querySelectorAll('a[href^="mailto:"]').forEach(a => { a.href = a.getAttribute('href').split('?')[0] + '?subject=' + encodeURIComponent('Aanvraag: ' + pkg); });
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a => { a.href = a.getAttribute('href').split('?')[0] + '?text=' + encodeURIComponent('Hallo, ik wil graag: ' + pkg + '.'); });
+  const c = document.getElementById('choice'); c.querySelector('b').textContent = pkg; c.hidden = false;
+};
+pickLinks.forEach(a => a.addEventListener('click', () => choose(a.dataset.pkg)));
+document.querySelectorAll('.prices tbody tr').forEach(tr => tr.addEventListener('click', e => { if (!e.target.closest('a')) tr.querySelector('a.pick').click(); }));
 const fmt = n => n.toLocaleString('nl-NL');
 const num = id => { const v = parseInt(String(document.getElementById(id).value).replace(/\D/g, ''), 10); return isNaN(v) ? 0 : v; };
 const v = document.getElementById('verdict');

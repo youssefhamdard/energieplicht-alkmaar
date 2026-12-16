@@ -26,13 +26,6 @@ V = {
   "DATE": f"{t.day} {months[t.month-1]} {t.year}",
 }
 V["LOGO"] = '<a class="wordmark" href="index.html" aria-label="Energieplicht Alkmaar, naar de homepage">Energieplicht Alkmaar</a>'
-CREDITS = [
-  ("De Waag met de kaasmarkt, Alkmaar", "Cornelis Johannes Steenbergh", "https://commons.wikimedia.org/wiki/File:Overzicht_Waag_met_Kaasmarkt_-_Alkmaar_-_20005723_-_RCE.jpg"),
-  ("Langestraat, Alkmaar, 1981", "Gerard Dukker", "https://commons.wikimedia.org/wiki/File:Overzicht_Langestraat_vanaf_Houttil_naar_het_westen_-_Alkmaar_-_20005610_-_RCE.jpg"),
-  ("Molen van de polder Geestmerambacht, Noord-Scharwoude", "maker onbekend", "https://commons.wikimedia.org/wiki/File:Molen_van_de_polder_Geestmerambacht_-_Noord-Scharwoude_-_20169321_-_RCE.jpg"),
-  ("Telwerk van een kWh-meter", "Asurnipal", "https://commons.wikimedia.org/wiki/File:Vorarlberger_Kraftwerke-Energy_meter_(electro)-09ASD_crop.jpg"),
-]
-credits = "; ".join(f'<a href="{u}" rel="noopener">{t}</a>, {a}' for t, a, u in CREDITS)
 V["FOOTER"] = f'''<footer class="inv"><div class="wrap">
   <div class="f-name" aria-hidden="true">Energieplicht<br>Alkmaar</div>
   <p class="f-places">Werkgebied: Alkmaar, Heiloo, Castricum, Bergen, Dijk en Waard en omgeving</p>
@@ -40,7 +33,6 @@ V["FOOTER"] = f'''<footer class="inv"><div class="wrap">
   <div class="f-legal">
     <p>Energieplicht Alkmaar is een handelsnaam van Hamu Distribution · {e(addr) if addr else ph("adres")} · KvK 42237506 · Btw-id {e(c["btw_id"]) if c.get("btw_id") else ph("btw-id")} · {V["EMAIL_TXT"]}</p>
     <p>Energieplicht Alkmaar is een onafhankelijk adviesbedrijf en niet verbonden aan RVO, de gemeente of de omgevingsdienst. De melding kunt u ook zelf doen via rvo.nl.</p>
-    <p>Foto's: {credits}. De eerste drie uit de collectie van de Rijksdienst voor het Cultureel Erfgoed, alle vier via Wikimedia Commons onder <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl" rel="noopener license">CC BY-SA 4.0</a>. Uitgesneden en in groen ingekleurd; de bewerkte foto's vallen onder dezelfde licentie.</p>
   </div>
 </div></footer>'''
 ld = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Energieplicht Alkmaar",
@@ -63,6 +55,6 @@ for f in os.listdir(os.path.join(HERE, "src")):
     open(os.path.join(out, f), "w", encoding="utf-8").write(s)
 for f in ["style.css", "favicon.svg", "unbounded.woff2", "onest.woff2", "CNAME", "robots.txt", "sitemap.xml"]:
     shutil.copy(os.path.join(HERE, f), out)
-shutil.copytree(os.path.join(HERE, "img"), os.path.join(out, "img"), dirs_exist_ok=True)
+shutil.rmtree(os.path.join(out, "img"), ignore_errors=True)
 if os.path.exists(os.path.join(out, "manrope.woff2")): os.remove(os.path.join(out, "manrope.woff2"))
 print("built", sorted(os.listdir(out)))
