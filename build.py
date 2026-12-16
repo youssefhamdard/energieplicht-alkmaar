@@ -28,7 +28,7 @@ V = {
   "WA_BTN": f'<a class="btn btn-2" href="https://wa.me/{tel(wa)}?text=Hallo%2C%20ik%20wil%20graag%20een%20gratis%20check%20informatieplicht." target="_blank" rel="noopener">WhatsApp</a>' if wa else "",
   "DATE": f"{t.day} {months[t.month-1]} {t.year}",
   "ANALYTICS": (f'<script data-goatcounter="https://{e(gc)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if gc else ""),
-  "SITE_PRIVACY": ("Deze website gebruikt geen cookies. Wij tellen bezoeken met GoatCounter: zonder cookies en zonder dat wij weten wie u bent. "
+  "SITE_PRIVACY": ("Deze website gebruikt geen cookies. Wij tellen bezoeken met GoatCounter. Dat werkt zonder cookies, en wij kunnen niet zien wie u bent. "
                    if gc else "Deze website gebruikt geen cookies en geen trackers. ")
                   + "De snelle check op de homepage rekent alleen in uw eigen browser; wat u invult wordt niet naar ons verstuurd.",
 }
