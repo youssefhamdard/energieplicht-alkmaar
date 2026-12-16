@@ -226,7 +226,7 @@ const sliders = [...document.querySelectorAll('.scale')];
 const N = 40;
 sliders.forEach(s => {
   const box = s.querySelector('.ticks'), li = +s.dataset.lim / +s.dataset.max * N;
-  s.ticks = [];
+  s.ticks = []; s.needle = s.querySelector('.needle');
   for (let i = 0; i <= N; i++) {
     const k = document.createElement('i');
     k.style.setProperty('--i', i);
@@ -235,7 +235,7 @@ sliders.forEach(s => {
   }
 });
 const draw = (s, p, lit) => {
-  s.style.setProperty('--p', p);
+  s.needle.style.transform = 'translateX(' + p + '%)';
   const n = lit ? Math.floor(p * N / 100 + 1e-6) : -1, li = +s.dataset.lim / +s.dataset.max * N;
   s.ticks.forEach((k, i) => { k.classList.toggle('on', i <= n); k.classList.toggle('hot', i <= n && i >= li); });
 };
