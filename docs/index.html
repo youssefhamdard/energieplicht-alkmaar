@@ -12,12 +12,12 @@
 <link rel="preload" href="unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="onest.woff2" as="font" type="font/woff2" crossorigin>
 <script>{const d=document.documentElement;d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('gs');setTimeout(()=>{if(!window.gsapReady)d.classList.remove('gs')},3000)}}</script>
-<link rel="stylesheet" href="style.css?v=ebedcc02">
+<link rel="stylesheet" href="style.css?v=b65d233e">
 <script src="js/gsap.min.js?v=ff86cb55" defer></script>
 <script src="js/ScrollTrigger.min.js?v=2e3b8c36" defer></script>
 <script src="js/SplitText.min.js?v=6631fa05" defer></script>
 <script src="js/lenis.min.js?v=5e74291a" defer></script>
-<script src="js/motion.js?v=12cac444" defer></script>
+<script src="js/motion.js?v=8cb207c5" defer></script>
 <meta name="theme-color" content="#0c3a2f">
 <meta property="og:title" content="Melden is verplicht. Wij regelen het. · Energieplicht Alkmaar">
 <meta property="og:description" content="Informatieplicht energiebesparing voor ondernemers in regio Alkmaar: gratis check, rondgang op locatie en melding bij RVO namens u. Vaste prijs vanaf €249.">
@@ -34,125 +34,162 @@
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
-<header class="hero inv" id="top">
-  <div class="topbar">
-  <a class="wordmark" href="#top">Energieplicht Alkmaar</a>
-  <nav class="nav" aria-label="Hoofdmenu">
-    <a href="#check">Geldt het?</a>
-    <a href="#werkwijze">Werkwijze</a>
-    <a href="#prijs">Prijzen</a>
-    <a href="#vragen">Vragen</a>
-  </nav>
-  </div>
-  <figure class="hero-photo"><picture><source type="image/avif" srcset="img/gracht-800.avif 800w, img/gracht-1200.avif 1200w, img/gracht-1600.avif 1600w, img/gracht.avif 1920w" sizes="100vw"><source type="image/webp" srcset="img/gracht-800.webp 800w, img/gracht-1200.webp 1200w, img/gracht-1600.webp 1600w, img/gracht.webp 1920w" sizes="100vw"><img src="img/gracht.jpg" srcset="img/gracht-800.jpg 800w, img/gracht-1200.jpg 1200w, img/gracht-1600.jpg 1600w, img/gracht.jpg 1920w" sizes="100vw" width="1920" height="1108" alt="Grachtenpanden en een ophaalbrug in het centrum van Alkmaar op een zonnige dag" fetchpriority="high"></picture></figure>
-  <div class="hero-band">
-    <h1 class="name"><span class="l1">Melden is</span> <span class="l2">verplicht.</span></h1>
-    <div class="hero-row">
-      <p>Verbruikt uw bedrijf per jaar 50.000 kWh stroom of 25.000 m³ gas of meer? Dan valt u onder de informatieplicht energiebesparing en moet u bij RVO melden welke maatregelen u neemt. Wij regelen dat voor u, vanaf €249 per locatie.</p>
-      <div class="hero-cta">
-        <a class="btn" href="#contact">Gratis check aanvragen</a>
-        <p class="hero-alt">Antwoord binnen één werkdag. Liever appen? <a href="https://wa.me/31611845340?text=Hallo%2C%20ik%20wil%20graag%20een%20gratis%20check%20voor%20de%20informatieplicht." target="_blank" rel="noopener">06 11 84 53 40</a></p>
-      </div>
-    </div>
+<header class="bar" id="bar">
+  <div class="bar-in">
+    <a class="wordmark" href="#top"><span>Energieplicht</span> <span>Alkmaar</span></a>
+    <nav class="nav" id="menu" aria-label="Hoofdmenu">
+      <a href="#check">Geldt het?</a>
+      <a href="#werkwijze">Werkwijze</a>
+      <a href="#prijs">Prijzen</a>
+      <a href="#vragen">Vragen</a>
+    </nav>
+    <a class="btn btn-s" href="#contact">Gratis check</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
 </header>
 
 <main id="inhoud" tabindex="-1">
+<section class="hero" id="top" aria-labelledby="hero-t">
+  <figure class="hero-photo"><picture><source type="image/avif" srcset="img/gracht-800.avif 800w, img/gracht-1200.avif 1200w, img/gracht-1600.avif 1600w, img/gracht.avif 1920w" sizes="100vw"><source type="image/webp" srcset="img/gracht-800.webp 800w, img/gracht-1200.webp 1200w, img/gracht-1600.webp 1600w, img/gracht.webp 1920w" sizes="100vw"><img src="img/gracht.jpg" srcset="img/gracht-800.jpg 800w, img/gracht-1200.jpg 1200w, img/gracht-1600.jpg 1600w, img/gracht.jpg 1920w" sizes="100vw" width="1920" height="1108" alt="Grachtenpanden en een ophaalbrug in het centrum van Alkmaar op een zonnige dag" fetchpriority="high"></picture></figure>
+  <div class="wrap hero-in">
+    <h1 class="name" id="hero-t"><span class="l1">Melden is</span> <span class="l2">verplicht.</span></h1>
+    <p class="hero-lead">Verbruikt uw bedrijf per jaar 50.000 kWh stroom of 25.000 m³ gas of meer? Dan valt u onder de informatieplicht energiebesparing en moet u bij RVO melden welke maatregelen u neemt. Wij regelen dat voor u, vanaf €249 per locatie.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#contact">Gratis check aanvragen</a>
+      <a class="btn btn-2" href="#check">Geldt het voor mij?</a>
+    </div>
+    <p class="hero-alt">Liever appen? <a href="https://wa.me/31611845340?text=Hallo%2C%20ik%20wil%20graag%20een%20gratis%20check%20voor%20de%20informatieplicht." target="_blank" rel="noopener">06 11 84 53 40</a></p>
+    <ul class="hero-facts">
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Antwoord binnen één werkdag</li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Wij komen bij u langs</li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Melding namens u bij RVO</li>
+    </ul>
+  </div>
+</section>
+
 <section class="why" id="waarom" aria-labelledby="waarom-t">
-  <div class="wrap">
-    <h2 class="rv" id="waarom-t">Waarom nu?</h2>
+  <div class="wrap why-grid">
+    <div class="why-head">
+      <h2 id="waarom-t">Waarom nu?</h2>
+      <p class="lead rv">De meldplicht geldt al sinds 2023. Vanaf 2027 gaat er in Noord-Holland extra geld naar toezicht en handhaving.</p>
+    </div>
     <ol class="reasons">
-      <li class="rv"><p class="big">1 dec. 2023</p><h3>De eerste deadline is al voorbij.</h3><p>Nog niet gemeld? RVO vraagt u dat zo snel mogelijk alsnog te doen. De volgende ronde sluit op 1 december 2027.</p></li>
-      <li class="rv" style="--d:1"><p class="big"><span data-count="15000">15.000</span></p><h3>bedrijven en instellingen in Noord-Holland vallen onder de energiebesparingsplicht.</h3><p>Dat schat de provincie. In 2027 en 2028 controleren de omgevingsdiensten bedrijven die nog niet eerder zijn gecontroleerd.</p></li>
-      <li class="rv" style="--d:2"><p class="big">€ <span data-count="4">4</span> mln</p><h3>extra voor toezicht en handhaving, tot en met 2030.</h3><p>Dat trekt de provincie uit. Meldt u niet, dan kan de omgevingsdienst handhaven, bijvoorbeeld met een last onder dwangsom.</p></li>
+      <li class="r1 rv"><p class="big">1 dec. 2023</p><h3>De eerste deadline is al voorbij.</h3><p>Nog niet gemeld? RVO vraagt u dat zo snel mogelijk alsnog te doen. De volgende ronde sluit op 1 december 2027.</p></li>
+      <li class="r2 rv" style="--d:1"><p class="big"><span data-count="15000">15.000</span></p><h3>bedrijven en instellingen in Noord-Holland vallen onder de energiebesparingsplicht.</h3><p>Dat schat de provincie. In 2027 en 2028 controleren de omgevingsdiensten bedrijven die nog niet eerder zijn gecontroleerd.</p></li>
+      <li class="r3 rv" style="--d:2"><p class="big">€ <span data-count="4">4</span> mln</p><h3>extra voor toezicht en handhaving, tot en met 2030.</h3><p>Dat trekt de provincie uit. Meldt u niet, dan kan de omgevingsdienst handhaven, bijvoorbeeld met een last onder dwangsom.</p></li>
     </ol>
     <p class="src small rv">Bronnen: <a href="https://www.rvo.nl/onderwerpen/energiebesparingsplicht/informatieplicht-energiebesparing" rel="noopener">RVO</a>, <a href="https://iplo.nl/thema/energiebesparing/verduurzaming-energiegebruik/informatiebladen-toezicht-handhaving/toezicht-handhaving-informatieplicht-stappenplan/stap-3-handhaving-informatieplicht/" rel="noopener">IPLO</a> en <a href="https://www.noord-holland.nl/Actueel/Archief/2026/November_2026/Noord_Holland_sluit_energiebesparingsakkoord_4_miljoen_extra_voor_toezicht_en_handhaving" rel="noopener">Provincie Noord-Holland</a> (18 november 2026).</p>
   </div>
 </section>
 
-<section class="check" id="check">
-  <div class="wrap">
-    <div>
-      <h2 class="rv">Geldt de plicht voor u?</h2>
-      <p class="lead rv" style="--d:1">Twee getallen op uw jaarafrekening beslissen het. De plicht geldt per locatie, vanaf:</p>
+<section class="check" id="check" aria-labelledby="check-t">
+  <div class="wrap check-grid">
+    <div class="check-text">
+      <h2 id="check-t">Geldt de plicht voor u?</h2>
+      <p class="lead rv">Twee getallen op uw jaarafrekening beslissen het. De plicht geldt per locatie, vanaf:</p>
       <div class="limits">
-        <p class="rv" style="--d:2"><b data-count="50000">50.000</b><span>kWh stroom per jaar</span></p>
-        <p class="rv" style="--d:3"><b data-count="25000">25.000</b><span>m³ aardgas per jaar, of evenveel energie uit andere brandstoffen</span></p>
+        <p class="rv"><b data-count="50000">50.000</b><span>kWh stroom per jaar</span></p>
+        <p class="rv" style="--d:1"><b data-count="25000">25.000</b><span>m³ aardgas per jaar, of evenveel energie uit andere brandstoffen</span></p>
       </div>
       <p class="rv">Zonnestroom die u zelf opwekt en gebruikt telt mee. Elke 4 jaar meldt u opnieuw.</p>
       <figure class="pic rv"><picture><source type="image/avif" srcset="img/meters-600.avif 600w, img/meters.avif 1200w" sizes="(max-width: 900px) 100vw, 44vw"><source type="image/webp" srcset="img/meters-600.webp 600w, img/meters.webp 1200w" sizes="(max-width: 900px) 100vw, 44vw"><img src="img/meters.jpg" srcset="img/meters-600.jpg 600w, img/meters.jpg 1200w" sizes="(max-width: 900px) 100vw, 44vw" width="1200" height="800" loading="lazy" alt="Een rij elektriciteitsmeters aan een muur"></picture></figure>
     </div>
-    <form class="calc rv" style="--d:2" onsubmit="return false" aria-labelledby="calc-title">
-      <h3 id="calc-title">Snelle check</h3>
-      <p>Typ het verbruik van één locatie, of sleep over de schaal. U ziet meteen waar u staat.</p>
-      <div class="meter">
-        <label for="kwh">Stroom per jaar <span>kWh</span></label>
-        <input class="read" id="kwh" type="text" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="0" aria-describedby="calc-note">
-        <div class="scale" id="kwhS" role="slider" tabindex="0" aria-label="Stroom per jaar in kWh" aria-valuemin="0" aria-valuemax="100000" aria-valuenow="0" aria-valuetext="0 kWh" data-for="kwh" data-max="100000" data-step="500" data-lim="50000" data-unit="kWh"><span class="ticks"></span><span class="needle"></span></div>
-        <div class="marks" aria-hidden="true"><span>0</span><span class="q">25.000</span><span class="lim">grens 50.000</span><span class="q">75.000</span><span>100.000+</span></div>
+    <form class="calc rv" id="snelle-check" style="--d:1" onsubmit="return false" aria-labelledby="calc-title">
+      <div class="calc-head">
+        <h3 id="calc-title">Snelle check</h3>
+        <p>Typ het jaarverbruik van één locatie, of draai aan de meter.</p>
       </div>
-      <div class="meter">
-        <label for="gas">Gas per jaar <span>m³</span></label>
-        <input class="read" id="gas" type="text" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="0" aria-describedby="calc-note">
-        <div class="scale" id="gasS" role="slider" tabindex="0" aria-label="Gas per jaar in m³" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="0" aria-valuetext="0 m³" data-for="gas" data-max="50000" data-step="250" data-lim="25000" data-unit="m³"><span class="ticks"></span><span class="needle"></span></div>
-        <div class="marks" aria-hidden="true"><span>0</span><span class="q">12.500</span><span class="lim">grens 25.000</span><span class="q">37.500</span><span>50.000+</span></div>
+      <div class="seg" role="group" aria-label="Kies een meter">
+        <button type="button" data-show="kwh" aria-pressed="true">Stroom<span data-sum="kwh">nog leeg</span></button>
+        <button type="button" data-show="gas" aria-pressed="false">Gas<span data-sum="gas">nog leeg</span></button>
       </div>
-      <div class="verdict" id="verdict" aria-live="polite"><strong>Nog niets ingevuld</strong>Uw uitslag verschijnt hier.</div>
-      <p class="note small" id="calc-note">Een snelle indicatie. Er zijn uitzonderingen, bijvoorbeeld voor laadpalen en een woning op dezelfde meter. In de gratis check kijken we het precies na. Wat u invult blijft in uw browser, tot u het zelf naar ons mailt of appt.</p>
+      <div class="dials" data-on="kwh">
+        <div class="dial" data-kind="kwh">
+          <div class="gauge" role="slider" tabindex="0" aria-label="Stroom per jaar in kWh" aria-valuemin="0" aria-valuemax="100000" aria-valuenow="0" aria-valuetext="0 kWh" data-for="kwh" data-max="100000" data-step="500" data-lim="50000" data-unit="kWh" data-top="100.000+"></div>
+          <div class="dial-read">
+            <label for="kwh">Stroom per jaar</label>
+            <input class="read" id="kwh" type="text" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="0" aria-describedby="calc-note">
+            <span class="unit">kWh</span>
+            <span class="delta" aria-hidden="true">grens 50.000</span>
+          </div>
+        </div>
+        <div class="dial" data-kind="gas">
+          <div class="gauge" role="slider" tabindex="0" aria-label="Gas per jaar in m³" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="0" aria-valuetext="0 m³" data-for="gas" data-max="50000" data-step="250" data-lim="25000" data-unit="m³" data-top="50.000+"></div>
+          <div class="dial-read">
+            <label for="gas">Gas per jaar</label>
+            <input class="read" id="gas" type="text" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="0" aria-describedby="calc-note">
+            <span class="unit">m³</span>
+            <span class="delta" aria-hidden="true">grens 25.000</span>
+          </div>
+        </div>
+      </div>
+      <div class="verdict" id="verdict" aria-live="polite"><strong>Nog niets ingevuld</strong><p>Typ uw verbruik of draai aan een meter. Hier ziet u meteen wat het voor u betekent.</p></div>
+      <details class="howto"><summary>Waar vind ik mijn verbruik?</summary><p>Op de jaarafrekening van uw energieleverancier, bij het verbruik over 12 maanden. Staat stroom in twee regels (normaal en dal)? Tel ze op. Heeft u op één locatie meer aansluitingen, tel die dan ook bij elkaar op.</p></details>
+      <p class="note" id="calc-note">Een snelle indicatie. Er zijn uitzonderingen, bijvoorbeeld voor laadpalen en een woning op dezelfde meter. In de gratis check kijken we het precies na. Wat u invult blijft in uw browser, tot u het zelf naar ons mailt of appt.</p>
     </form>
   </div>
 </section>
 
-<section class="steps inv" id="werkwijze">
+<section class="steps dark" id="werkwijze" aria-labelledby="steps-t">
   <div class="wrap">
-    <h2 class="rv">Zo gaat het</h2>
+    <div class="steps-head">
+      <h2 id="steps-t">Zo gaat het</h2>
+      <p class="lead rv">Van uw jaarafrekening tot de melding bij RVO.</p>
+    </div>
     <ol class="stair">
-      <li class="rv" style="--i:0"><h3>U stuurt uw jaarafrekening.</h3><p>Binnen één werkdag hoort u of de plicht voor u geldt. Die check is gratis.</p></li>
-      <li class="rv" style="--i:1;--d:1"><h3>We komen een uur langs.</h3><p>Samen lopen we de erkende maatregelen door: verlichting, verwarming, koeling, isolatie en meer.</p></li>
-      <li class="rv" style="--i:2;--d:2"><h3>U tekent een machtiging.</h3><p>Daarmee dienen wij de melding namens u in via eLoket van RVO. Eigen eHerkenning heeft u niet nodig.</p></li>
-      <li class="rv" style="--i:3;--d:3"><h3>U krijgt het rapport.</h3><p>Per maatregel ziet u wat al in orde is en wat u nog moet doen.</p></li>
+      <li class="rv"><span class="n" aria-hidden="true">1</span><h3>U stuurt uw jaarafrekening.</h3><p>Binnen één werkdag hoort u of de plicht voor u geldt. Die check is gratis.</p></li>
+      <li class="rv" style="--d:1"><span class="n" aria-hidden="true">2</span><h3>We komen een uur langs.</h3><p>Samen lopen we de erkende maatregelen door: verlichting, verwarming, koeling, isolatie en meer.</p></li>
+      <li class="rv" style="--d:2"><span class="n" aria-hidden="true">3</span><h3>U tekent een machtiging.</h3><p>Daarmee dienen wij de melding namens u in via eLoket van RVO. Eigen eHerkenning heeft u niet nodig.</p></li>
+      <li class="rv" style="--d:3"><span class="n" aria-hidden="true">4</span><h3>U krijgt het rapport.</h3><p>Per maatregel ziet u wat al in orde is en wat u nog moet doen.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="who">
-  <div class="wrap">
-    <div>
-      <h2 class="rv">Voor wie</h2>
-      <p class="lead rv" style="--d:1">Bedrijven met koeling, ovens of lange openingstijden komen snel boven de grens.</p>
-      <figure class="pic rv" style="--d:2"><picture><source type="image/avif" srcset="img/kaaswinkel-600.avif 600w, img/kaaswinkel.avif 1000w" sizes="(max-width: 900px) 100vw, 37vw"><source type="image/webp" srcset="img/kaaswinkel-600.webp 600w, img/kaaswinkel.webp 1000w" sizes="(max-width: 900px) 100vw, 37vw"><img src="img/kaaswinkel.jpg" srcset="img/kaaswinkel-600.jpg 600w, img/kaaswinkel.jpg 1000w" sizes="(max-width: 900px) 100vw, 37vw" width="1000" height="1000" loading="lazy" alt="Kaaswinkel met kaaswielen op houten planken boven een gekoelde toonbank vol kaas"></picture></figure>
+<section class="who" aria-labelledby="who-t">
+  <div class="wrap who-grid">
+    <figure class="pic rv"><picture><source type="image/avif" srcset="img/kaaswinkel-600.avif 600w, img/kaaswinkel.avif 1000w" sizes="(max-width: 900px) 100vw, 37vw"><source type="image/webp" srcset="img/kaaswinkel-600.webp 600w, img/kaaswinkel.webp 1000w" sizes="(max-width: 900px) 100vw, 37vw"><img src="img/kaaswinkel.jpg" srcset="img/kaaswinkel-600.jpg 600w, img/kaaswinkel.jpg 1000w" sizes="(max-width: 900px) 100vw, 37vw" width="1000" height="1000" loading="lazy" alt="Kaaswinkel met kaaswielen op houten planken boven een gekoelde toonbank vol kaas"></picture></figure>
+    <div class="who-text">
+      <h2 id="who-t">Voor wie</h2>
+      <p class="lead rv">Bedrijven met koeling, ovens of lange openingstijden komen snel boven de grens.</p>
+      <ul class="trades rv"><li>Supermarkten</li><li>Slagers</li><li>Bakkerijen</li><li>Restaurants</li><li>Hotels</li><li>Garages</li><li>Werkplaatsen</li><li>Sportscholen</li><li>Zwembaden</li><li>Kantoren</li><li>Praktijken</li><li>Kwekers</li><li>Loodsen</li><li>Winkels met koeling</li></ul>
     </div>
-    <ul class="trades"><li class="rv" style="--d:0">Supermarkten</li><li class="rv" style="--d:1">Slagers</li><li class="rv" style="--d:2">Bakkerijen</li><li class="rv" style="--d:3">Restaurants</li><li class="rv" style="--d:0">Hotels</li><li class="rv" style="--d:1">Garages</li><li class="rv" style="--d:2">Werkplaatsen</li><li class="rv" style="--d:3">Sportscholen</li><li class="rv" style="--d:0">Zwembaden</li><li class="rv" style="--d:1">Kantoren</li><li class="rv" style="--d:2">Praktijken</li><li class="rv" style="--d:3">Kwekers</li><li class="rv" style="--d:0">Loodsen</li><li class="rv" style="--d:1">Winkels met koeling</li></ul>
   </div>
 </section>
 
-<section class="when" id="wanneer">
-  <div class="wrap">
-    <h2 class="rv">Wanneer moet het?</h2>
-    <table class="lineup">
-      <tr class="rv"><th scope="row">1 december 2023</th><td>De eerste melding moest binnen zijn. Nog niet gedaan? Dat kan nog steeds, liefst vóór april 2027.</td></tr>
-      <tr class="rv" style="--d:1"><th scope="row">Januari 2027</th><td>RVO publiceert een concept van de nieuwe lijst met maatregelen (verwacht).</td></tr>
-      <tr class="rv" style="--d:2"><th scope="row">Voorjaar 2027</th><td>Het nieuwe meldformulier en de definitieve lijst komen online (verwacht).</td></tr>
-      <tr class="rv" style="--d:3"><th scope="row">1 december 2027</th><td>Uiterste datum voor de volgende melding.</td></tr>
-      <tr class="rv" style="--d:4"><th scope="row">Daarna</th><td>Elke 4 jaar opnieuw, zolang u boven de grens zit.</td></tr>
-    </table>
+<section class="when" id="wanneer" aria-labelledby="when-t">
+  <div class="wrap when-grid">
+    <div class="when-head">
+      <h2 id="when-t">Wanneer moet het?</h2>
+      <p class="lead rv">De melding komt elke 4 jaar terug, zolang u boven de grens zit.</p>
+    </div>
+    <ol class="timeline">
+      <li class="past rv"><p class="when-d">1 december 2023 <span class="tag">Voorbij</span></p><p>De eerste melding moest binnen zijn. Nog niet gedaan? Dat kan nog steeds, liefst vóór april 2027.</p></li>
+      <li class="rv"><p class="when-d">Januari 2027 <span class="tag">Verwacht</span></p><p>RVO publiceert een concept van de nieuwe lijst met maatregelen.</p></li>
+      <li class="rv"><p class="when-d">Voorjaar 2027 <span class="tag">Verwacht</span></p><p>Het nieuwe meldformulier en de definitieve lijst komen online.</p></li>
+      <li class="due rv"><p class="when-d">1 december 2027 <span class="tag">Deadline</span></p><p>Uiterste datum voor de volgende melding.</p></li>
+      <li class="rv"><p class="when-d">Daarna</p><p>Elke 4 jaar opnieuw, zolang u boven de grens zit.</p></li>
+    </ol>
   </div>
 </section>
 
-<section class="price" id="prijs">
+<section class="price" id="prijs" aria-labelledby="prijs-t">
   <div class="wrap">
-    <h2 class="rv">Vaste prijs, vanaf €249</h2>
-    <p class="lead rv" style="--d:1">Kies wat u nodig heeft. Klik op een regel en uw keuze staat meteen in uw mail of WhatsApp-bericht.</p>
+    <div class="price-head">
+      <h2 id="prijs-t">Vaste prijs, vanaf €249</h2>
+      <p class="lead rv">Kies wat u nodig heeft. Uw keuze staat meteen in uw mail of WhatsApp-bericht.</p>
+    </div>
+    <div class="prices-tile rv" data-ui>
     <table class="prices">
       <caption class="sr">Prijzen exclusief 21% btw</caption>
       <thead><tr><th scope="col">Dienst</th><th scope="col">Wat u krijgt</th><th scope="col" class="num">Prijs</th><th scope="col"><span class="sr">Kiezen</span></th></tr></thead>
       <tbody>
-        <tr class="rv" style="--d:0" data-pkg="Gratis check"><th scope="row">Gratis check</th><td class="desc">Binnen één werkdag weet u of de plicht voor u geldt.</td><td class="num">€0</td><td class="go"><a class="pick" href="#contact" data-pkg="Gratis check">Kiezen</a></td></tr>
-        <tr class="rv" style="--d:1" data-pkg="Melding over 2023"><th scope="row">Melding over 2023</th><td class="desc">Rondgang op locatie, melding via eLoket namens u en een rapport met actiepunten. Introductieprijs voor de eerste 10 klanten, daarna €299.</td><td class="num">€249<small>per locatie</small></td><td class="go"><a class="pick" href="#contact" data-pkg="Melding over 2023">Kiezen</a></td></tr>
-        <tr class="rv" style="--d:2" data-pkg="Melding 2027"><th scope="row">Melding 2027</th><td class="desc">Nu een plek reserveren. Wij dienen in zodra RVO het nieuwe formulier opent (verwacht voorjaar 2027). €249 als wij uw melding over 2023 deden.</td><td class="num">€349<small>per locatie</small></td><td class="go"><a class="pick" href="#contact" data-pkg="Melding 2027">Kiezen</a></td></tr>
+        <tr data-pkg="Gratis check"><th scope="row"><span class="dot" aria-hidden="true"></span>Gratis check</th><td class="desc">Binnen één werkdag weet u of de plicht voor u geldt.</td><td class="num">€0</td><td class="go"><a class="pick" href="#contact" data-pkg="Gratis check">Kiezen</a></td></tr>
+        <tr data-pkg="Melding over 2023"><th scope="row"><span class="dot" aria-hidden="true"></span>Melding over 2023 <span class="tag sun">Introductieprijs</span></th><td class="desc">Rondgang op locatie, melding via eLoket namens u en een rapport met actiepunten. Introductieprijs voor de eerste 10 klanten, daarna €299.</td><td class="num">€249<small>per locatie</small></td><td class="go"><a class="pick" href="#contact" data-pkg="Melding over 2023">Kiezen</a></td></tr>
+        <tr data-pkg="Melding 2027"><th scope="row"><span class="dot" aria-hidden="true"></span>Melding 2027</th><td class="desc">Nu een plek reserveren. Wij dienen in zodra RVO het nieuwe formulier opent (verwacht voorjaar 2027). €249 als wij uw melding over 2023 deden.</td><td class="num">€349<small>per locatie</small></td><td class="go"><a class="pick" href="#contact" data-pkg="Melding 2027">Kiezen</a></td></tr>
       </tbody>
     </table>
-    <ul class="extras rv" style="--d:1">
+    </div>
+    <ul class="extras rv">
       <li>Extra locatie <b>€149</b></li>
       <li>Spoed, met voorrang ingepland <b>+ €100</b></li>
       <li>Alle prijzen exclusief 21% btw</li>
@@ -160,75 +197,106 @@
   </div>
 </section>
 
-<section class="about" id="over">
-  <div class="wrap">
-    <figure class="pic rv"><picture><source type="image/avif" srcset="img/toren-480.avif 480w, img/toren.avif 800w" sizes="(max-width: 900px) 440px, 32vw"><source type="image/webp" srcset="img/toren-480.webp 480w, img/toren.webp 800w" sizes="(max-width: 900px) 440px, 32vw"><img src="img/toren.jpg" srcset="img/toren-480.jpg 480w, img/toren.jpg 800w" sizes="(max-width: 900px) 440px, 32vw" width="800" height="1000" loading="lazy" alt="De Accijnstoren in Alkmaar op een zonnige dag"></picture></figure>
-    <div>
-      <h2 class="rv">Over ons</h2>
+<section class="about" id="over" aria-labelledby="over-t">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <h2 id="over-t">Over ons</h2>
       <p class="lead rv">Energieplicht Alkmaar is een onafhankelijk adviesbedrijf uit Noord-Scharwoude. Wij regelen de informatieplicht voor ondernemers in Alkmaar en omgeving. Daarna weet u precies welke maatregelen u nog moet nemen.</p>
-      <p class="rv" style="--d:1">Wij werken niet voor RVO, de gemeente of de omgevingsdienst. U kunt de melding ook zelf gratis doen via rvo.nl. Wij nemen u het uitzoekwerk uit handen.</p>
+      <p class="rv">Wij werken niet voor RVO, de gemeente of de omgevingsdienst. U kunt de melding ook zelf gratis doen via rvo.nl. Wij nemen u het uitzoekwerk uit handen.</p>
       <dl class="facts">
-        <div class="rv" style="--d:1"><dt>Wij komen bij u langs</dt><dd>We lopen alles samen door op uw locatie, van de meterkast tot de koeling.</dd></div>
-        <div class="rv" style="--d:2"><dt>Duidelijke taal</dt><dd>Een rapport dat u begrijpt, met wat u nog moet doen.</dd></div>
-        <div class="rv" style="--d:3"><dt>Ook voor 2027</dt><dd>We herinneren u op tijd aan de volgende ronde.</dd></div>
+        <div class="rv"><dt>Wij komen bij u langs.</dt> <dd>We lopen alles samen door op uw locatie, van de meterkast tot de koeling.</dd></div>
+        <div class="rv" style="--d:1"><dt>Duidelijke taal.</dt> <dd>Een rapport dat u begrijpt, met wat u nog moet doen.</dd></div>
+        <div class="rv" style="--d:2"><dt>Ook voor 2027.</dt> <dd>We herinneren u op tijd aan de volgende ronde.</dd></div>
+      </dl>
+    </div>
+    <figure class="pic rv"><picture><source type="image/avif" srcset="img/toren-480.avif 480w, img/toren.avif 800w" sizes="(max-width: 900px) 440px, 32vw"><source type="image/webp" srcset="img/toren-480.webp 480w, img/toren.webp 800w" sizes="(max-width: 900px) 440px, 32vw"><img src="img/toren.jpg" srcset="img/toren-480.jpg 480w, img/toren.jpg 800w" sizes="(max-width: 900px) 440px, 32vw" width="800" height="1000" loading="lazy" alt="De Accijnstoren in Alkmaar op een zonnige dag"></picture></figure>
+  </div>
+</section>
+
+<section class="faq" id="vragen" aria-labelledby="vragen-t">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <h2 id="vragen-t">Vragen</h2>
+      <p class="rv">Staat uw vraag er niet tussen? Stuur gerust een bericht.</p>
+      <div class="ask rv"><p>Liever even overleggen?</p><div class="cta"><a class="btn btn-g" href="https://wa.me/31611845340?text=Hallo%2C%20ik%20heb%20een%20vraag%20over%20de%20informatieplicht." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.5l1-3.2A7.5 7.5 0 1 1 9.4 18z"/></svg>WhatsApp</a><a class="btn btn-3" href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#101;&#110;&#101;&#114;&#103;&#105;&#101;&#112;&#108;&#105;&#99;&#104;&#116;&#97;&#108;&#107;&#109;&#97;&#97;&#114;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;?subject=Vraag%20over%20de%20informatieplicht"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/></svg>Mail ons</a></div></div>
+    </div>
+    <div class="faq-list">
+      <details class="qa rv"><summary>Ik ben de melding over 2023 vergeten. Wat nu?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v16M1 9h16"/></svg></summary><p>De deadline was 1 december 2023, maar u kunt de melding nog steeds indienen. Doe dat liefst zo snel mogelijk: de omgevingsdienst controleert of bedrijven gemeld hebben en kan handhaven. Heeft u al een brief gekregen? Neem dan meteen contact op. Met spoed (+ €100) plannen we u met voorrang in.</p></details>
+      <details class="qa rv"><summary>Wat gebeurt er als ik niet meld?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v16M1 9h16"/></svg></summary><p>De omgevingsdienst kan dan handhaven, met een waarschuwing of een last onder dwangsom. Bij een dwangsom krijgt u een termijn om alsnog te melden. Doet u dat niet op tijd, dan moet u betalen.</p></details>
+      <details class="qa rv"><summary>Wat moet ik klaarleggen?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v16M1 9h16"/></svg></summary><p>De jaarafrekening van stroom en gas, en uw KvK-nummer. Tijdens de rondgang willen we graag de meterkast, de verwarming en eventuele koeling zien.</p></details>
+      <details class="qa rv"><summary>Wat als de plicht niet voor mij geldt?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v16M1 9h16"/></svg></summary><p>Dan hoort u dat binnen één werkdag en betaalt u niets.</p></details>
+      <details class="qa rv"><summary>Heb ik eHerkenning nodig?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v16M1 9h16"/></svg></summary><p>Nee. U tekent een machtiging en wij dienen de melding in met onze eigen eHerkenning.</p></details>
+      <details class="qa rv"><summary>Moet ik de maatregelen ook echt uitvoeren?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v16M1 9h16"/></svg></summary><p>Ja. Naast de meldplicht geldt de energiebesparingsplicht: maatregelen die zich binnen 5 jaar terugverdienen moet u nemen. In het rapport staat welke dat voor uw locatie zijn.</p></details>
+      <details class="qa rv"><summary>Ik huur mijn pand. Wie moet melden?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v16M1 9h16"/></svg></summary><p>Dat hangt van de situatie af; vaak is het de ondernemer die het pand gebruikt. In de gratis check zoeken we uit wie er moet melden.</p></details>
+      <details class="qa rv"><summary>Ik heb meerdere vestigingen.<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v16M1 9h16"/></svg></summary><p>De grens geldt per locatie. Voor elke locatie die erboven zit, doet u een aparte melding. Een extra locatie kost €149.</p></details>
+      <details class="qa rv"><summary>Werken jullie voor RVO of de gemeente?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v16M1 9h16"/></svg></summary><p>Nee. Energieplicht Alkmaar is een zelfstandig adviesbedrijf en niet verbonden aan RVO, de omgevingsdienst of de overheid.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-t">
+  <div class="wrap">
+    <div class="panel dark">
+      <div class="panel-main">
+        <h2 id="contact-t">Gratis check aanvragen</h2>
+        <p class="lead rv">Stuur een foto of pdf van uw jaarafrekening van stroom en gas, met uw naam en telefoonnummer. Binnen één werkdag hoort u of de informatieplicht voor u geldt. U zit nergens aan vast.</p>
+        <p class="choice" id="choice" hidden></p>
+        <div class="cta rv"><a class="btn" href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#101;&#110;&#101;&#114;&#103;&#105;&#101;&#112;&#108;&#105;&#99;&#104;&#116;&#97;&#108;&#107;&#109;&#97;&#97;&#114;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;?subject=Gratis%20check%20informatieplicht&amp;body=Hallo%2C%0D%0A%0D%0AIk%20wil%20graag%20een%20gratis%20check%20voor%20de%20informatieplicht.%0D%0AMijn%20jaarafrekening%20zit%20als%20bijlage%20bij%20deze%20mail.%0D%0A%0D%0ANaam%3A%0D%0ABedrijf%3A%0D%0ATelefoon%3A%0D%0A"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/></svg>Mail uw jaarafrekening</a><a class="btn btn-2" href="https://wa.me/31611845340?text=Hallo%2C%20ik%20wil%20graag%20een%20gratis%20check%20voor%20de%20informatieplicht." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.5l1-3.2A7.5 7.5 0 1 1 9.4 18z"/></svg>WhatsApp</a></div>
+      </div>
+      <dl class="panel-list rv">
+        <div><dt>Telefoon en WhatsApp</dt><dd><a href="tel:+31611845340">06 11 84 53 40</a></dd></div>
+        <div><dt>E-mail</dt><dd><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#101;&#110;&#101;&#114;&#103;&#105;&#101;&#112;&#108;&#105;&#99;&#104;&#116;&#97;&#108;&#107;&#109;&#97;&#97;&#114;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#101;&#110;&#101;&#114;&#103;&#105;&#101;&#112;&#108;&#105;&#99;&#104;&#116;&#97;&#108;&#107;&#109;&#97;&#97;&#114;<wbr>&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></dd></div>
+        <div><dt>Reactie</dt><dd>Binnen één werkdag</dd></div>
+        <div><dt>Werkgebied</dt><dd>Alkmaar, Heiloo, Castricum, Bergen, Dijk en Waard en omgeving</dd></div>
       </dl>
     </div>
   </div>
 </section>
-
-<section class="faq" id="vragen">
-  <div class="wrap">
-    <div>
-      <h2 class="rv">Vragen</h2>
-      <p class="rv" style="--d:1">Staat uw vraag er niet tussen? Stuur gerust een bericht.</p>
-    </div>
-    <div>
-      <details class="rv"><summary>Ik ben de melding over 2023 vergeten. Wat nu?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v16M1 9h16"/></svg></summary><p>De deadline was 1 december 2023, maar u kunt de melding nog steeds indienen. Doe dat liefst zo snel mogelijk: de omgevingsdienst controleert of bedrijven gemeld hebben en kan handhaven. Heeft u al een brief gekregen? Neem dan meteen contact op. Met spoed (+ €100) plannen we u met voorrang in.</p></details>
-      <details class="rv" style="--d:1"><summary>Wat gebeurt er als ik niet meld?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v16M1 9h16"/></svg></summary><p>De omgevingsdienst kan dan handhaven, met een waarschuwing of een last onder dwangsom. Bij een dwangsom krijgt u een termijn om alsnog te melden. Doet u dat niet op tijd, dan moet u betalen.</p></details>
-      <details class="rv" style="--d:2"><summary>Wat moet ik klaarleggen?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v16M1 9h16"/></svg></summary><p>De jaarafrekening van stroom en gas, en uw KvK-nummer. Tijdens de rondgang willen we graag de meterkast, de verwarming en eventuele koeling zien.</p></details>
-      <details class="rv" style="--d:3"><summary>Wat als de plicht niet voor mij geldt?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v16M1 9h16"/></svg></summary><p>Dan hoort u dat binnen één werkdag en betaalt u niets.</p></details>
-      <details class="rv" style="--d:4"><summary>Heb ik eHerkenning nodig?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v16M1 9h16"/></svg></summary><p>Nee. U tekent een machtiging en wij dienen de melding in met onze eigen eHerkenning.</p></details>
-      <details class="rv" style="--d:5"><summary>Moet ik de maatregelen ook echt uitvoeren?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v16M1 9h16"/></svg></summary><p>Ja. Naast de meldplicht geldt de energiebesparingsplicht: maatregelen die zich binnen 5 jaar terugverdienen moet u nemen. In het rapport staat welke dat voor uw locatie zijn.</p></details>
-      <details class="rv" style="--d:6"><summary>Ik huur mijn pand. Wie moet melden?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v16M1 9h16"/></svg></summary><p>Dat hangt van de situatie af; vaak is het de ondernemer die het pand gebruikt. In de gratis check zoeken we uit wie er moet melden.</p></details>
-      <details class="rv" style="--d:7"><summary>Ik heb meerdere vestigingen.<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v16M1 9h16"/></svg></summary><p>De grens geldt per locatie. Voor elke locatie die erboven zit, doet u een aparte melding. Een extra locatie kost €149.</p></details>
-      <details class="rv" style="--d:8"><summary>Werken jullie voor RVO of de gemeente?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v16M1 9h16"/></svg></summary><p>Nee. Energieplicht Alkmaar is een zelfstandig adviesbedrijf en niet verbonden aan RVO, de omgevingsdienst of de overheid.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="contact inv" id="contact">
-  <div class="wrap">
-    <h2 class="rv">Gratis check aanvragen</h2>
-    <p class="lead rv" style="--d:1">Stuur een foto of pdf van uw jaarafrekening van stroom en gas, met uw naam en telefoonnummer. Binnen één werkdag hoort u of de informatieplicht voor u geldt. U zit nergens aan vast.</p>
-    <a class="mail-big rv" href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#101;&#110;&#101;&#114;&#103;&#105;&#101;&#112;&#108;&#105;&#99;&#104;&#116;&#97;&#108;&#107;&#109;&#97;&#97;&#114;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;?subject=Gratis%20check%20informatieplicht&amp;body=Hallo%2C%0D%0A%0D%0AIk%20wil%20graag%20een%20gratis%20check%20voor%20de%20informatieplicht.%0D%0AMijn%20jaarafrekening%20zit%20als%20bijlage%20bij%20deze%20mail.%0D%0A%0D%0ANaam%3A%0D%0ABedrijf%3A%0D%0ATelefoon%3A%0D%0A">&#101;&#110;&#101;&#114;&#103;&#105;&#101;&#112;&#108;&#105;&#99;&#104;&#116;&#97;&#108;&#107;&#109;&#97;&#97;&#114;&#64;<br>&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a>
-    <p class="choice" id="choice" hidden></p>
-    <div class="cta rv"><a class="btn" href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#101;&#110;&#101;&#114;&#103;&#105;&#101;&#112;&#108;&#105;&#99;&#104;&#116;&#97;&#108;&#107;&#109;&#97;&#97;&#114;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;?subject=Gratis%20check%20informatieplicht&amp;body=Hallo%2C%0D%0A%0D%0AIk%20wil%20graag%20een%20gratis%20check%20voor%20de%20informatieplicht.%0D%0AMijn%20jaarafrekening%20zit%20als%20bijlage%20bij%20deze%20mail.%0D%0A%0D%0ANaam%3A%0D%0ABedrijf%3A%0D%0ATelefoon%3A%0D%0A">Mail uw jaarafrekening</a><a class="btn btn-2" href="https://wa.me/31611845340?text=Hallo%2C%20ik%20wil%20graag%20een%20gratis%20check%20voor%20de%20informatieplicht." target="_blank" rel="noopener">WhatsApp</a></div>
-    <dl class="rv">
-      <div><dt>Telefoon en WhatsApp</dt><dd><a href="tel:+31611845340">06 11 84 53 40</a></dd></div>
-      <div><dt>E-mail</dt><dd><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#101;&#110;&#101;&#114;&#103;&#105;&#101;&#112;&#108;&#105;&#99;&#104;&#116;&#97;&#108;&#107;&#109;&#97;&#97;&#114;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#101;&#110;&#101;&#114;&#103;&#105;&#101;&#112;&#108;&#105;&#99;&#104;&#116;&#97;&#108;&#107;&#109;&#97;&#97;&#114;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></dd></div>
-    </dl>
-  </div>
-</section>
 </main>
-<footer class="inv"><div class="wrap">
-  <div class="f-name" aria-hidden="true">Energieplicht<br>Alkmaar</div>
-  <p class="f-places">Werkgebied: Alkmaar, Heiloo, Castricum, Bergen, Dijk en Waard en omgeving</p>
-  <nav class="f-links" aria-label="Voettekst"><a href="index.html#contact">Contact</a><a href="privacy.html">Privacy</a><a href="voorwaarden.html">Voorwaarden</a></nav>
+<footer class="foot dark"><div class="wrap">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <a class="wordmark" href="index.html#top">Energieplicht Alkmaar</a>
+      <p>Wij regelen de informatieplicht energiebesparing voor ondernemers in Alkmaar en omgeving.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Voettekst">
+      <a href="index.html#check">Snelle check</a><a href="index.html#werkwijze">Werkwijze</a><a href="index.html#prijs">Prijzen</a><a href="index.html#vragen">Vragen</a><a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="foot-contact">
+      <p><a href="tel:+31611845340">06 11 84 53 40</a><br><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#101;&#110;&#101;&#114;&#103;&#105;&#101;&#112;&#108;&#105;&#99;&#104;&#116;&#97;&#108;&#107;&#109;&#97;&#97;&#114;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#101;&#110;&#101;&#114;&#103;&#105;&#101;&#112;&#108;&#105;&#99;&#104;&#116;&#97;&#108;&#107;&#109;&#97;&#97;&#114;<wbr>&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></p>
+      <p>Werkgebied: Alkmaar, Heiloo, Castricum, Bergen, Dijk en Waard en omgeving</p>
+      <p class="foot-legal-links"><a href="privacy.html">Privacy</a><a href="voorwaarden.html">Voorwaarden</a></p>
+    </div>
+  </div>
   <div class="f-legal">
-    <p>Energieplicht Alkmaar is een handelsnaam van Hamu Distribution · Noordermarktbond 31, 1723 LR Noord-Scharwoude · KvK 42237506 · Btw-id NL005598300B83 · <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#101;&#110;&#101;&#114;&#103;&#105;&#101;&#112;&#108;&#105;&#99;&#104;&#116;&#97;&#108;&#107;&#109;&#97;&#97;&#114;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#101;&#110;&#101;&#114;&#103;&#105;&#101;&#112;&#108;&#105;&#99;&#104;&#116;&#97;&#108;&#107;&#109;&#97;&#97;&#114;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></p>
+    <p>Energieplicht Alkmaar is een handelsnaam van Hamu Distribution · Noordermarktbond 31, 1723 LR Noord-Scharwoude · KvK 42237506 · Btw-id NL005598300B83</p>
     <p>Energieplicht Alkmaar is een onafhankelijk adviesbedrijf en niet verbonden aan RVO, de gemeente of de omgevingsdienst. De melding kunt u ook zelf doen via rvo.nl.</p>
     <p>Foto's: <a href="https://commons.wikimedia.org/wiki/File:Alkmaar,_Oude_Gracht_92tm124_met_RM7355%2B6_IMG_3522_2024-06-24_16.23.jpg" rel="noopener">gracht</a> en <a href="https://commons.wikimedia.org/wiki/File:Alkmaar,_de_Accijnstoren_RM7177_IMG_3546_2024-06-24_16.49.jpg" rel="noopener">Accijnstoren</a> in Alkmaar door Michielverbeek, <a href="https://commons.wikimedia.org/wiki/File:Kastino_Marco_Mourits_DSCF4958.jpg" rel="noopener">kaaswinkel</a> door G.Lanting, via Wikimedia Commons onder <a href="https://creativecommons.org/licenses/by/4.0/deed.nl" rel="license noopener">CC BY 4.0</a>, bijgesneden. <a href="https://www.pexels.com/photo/row-of-electricity-meters-11924298/" rel="noopener">Meters</a> via Pexels.</p>
   </div>
+  <div class="f-name" aria-hidden="true"><span data-t="Energieplicht"></span> <span data-t="Alkmaar"></span></div>
 </div></footer>
 <script>
 {
+const fmt = n => n.toLocaleString('nl-NL');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+/* Reveal blocks as they scroll into view. */
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' }) : null;
 document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
-const pickLinks = document.querySelectorAll('a.pick');
-const fmt = n => n.toLocaleString('nl-NL');
+
+/* Header: clear over the photo, solid after it. Menu button on phones. */
+const bar = document.getElementById('bar'), hero = document.querySelector('.hero'), mb = bar.querySelector('.menu-btn');
+const setBar = () => bar.classList.toggle('solid', scrollY > hero.offsetHeight - bar.offsetHeight - 8);
+addEventListener('scroll', setBar, { passive: true }); addEventListener('resize', setBar); setBar();
+const shut = () => { bar.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); };
+mb.addEventListener('click', () => { const o = !bar.classList.contains('open'); bar.classList.toggle('open', o); mb.setAttribute('aria-expanded', String(o)); });
+bar.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', shut));
+document.addEventListener('click', e => { if (bar.classList.contains('open') && !bar.contains(e.target)) shut(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('open')) { shut(); mb.focus(); } });
+
+/* Mail and WhatsApp messages carry the chosen service and the figures from the snelle check. */
 const st = { pkg: '', kwh: 0, gas: 0 };
 const asks = { 'Gratis check': 'Ik wil graag een gratis check voor de informatieplicht.', 'Melding over 2023': 'Ik wil graag de melding over 2023 laten doen.', 'Melding 2027': 'Ik wil graag een plek reserveren voor de melding 2027.' };
-const links = [...document.querySelectorAll('a[href^="mailto:"][href*="?"], a[href^="https://wa.me/"][href*="?"]')].map(a => ({ a, base: a.getAttribute('href').split('?')[0], mail: a.getAttribute('href').startsWith('mailto:') }));
+const links = [...document.querySelectorAll('a[href^="mailto:"][href*="?"], a[href^="https://wa.me/"][href*="?"]')].filter(a => !a.closest('.ask')).map(a => ({ a, base: a.getAttribute('href').split('?')[0], mail: a.getAttribute('href').startsWith('mailto:') }));
 const compose = () => {
   const use = [st.kwh ? fmt(st.kwh) + ' kWh stroom' : '', st.gas ? fmt(st.gas) + ' m³ gas' : ''].filter(Boolean).join(' en ');
   const ask = asks[st.pkg] || asks['Gratis check'];
@@ -242,87 +310,134 @@ const compose = () => {
   c.textContent = bits.length ? 'Dit staat alvast in uw bericht: ' + bits.join(', ') + '.' : '';
 };
 const choose = pkg => {
-  document.querySelectorAll('.prices tbody tr').forEach(tr => tr.classList.toggle('on', tr.dataset.pkg === pkg));
+  document.querySelectorAll('.prices tbody tr').forEach(tr => { const on = tr.dataset.pkg === pkg; tr.classList.toggle('on', on); tr.querySelector('.pick').textContent = on ? 'Gekozen' : 'Kiezen'; });
   st.pkg = pkg; compose();
 };
-pickLinks.forEach(a => a.addEventListener('click', () => choose(a.dataset.pkg)));
+document.querySelectorAll('a.pick').forEach(a => a.addEventListener('click', () => choose(a.dataset.pkg)));
 document.querySelectorAll('.prices tbody tr').forEach(tr => tr.addEventListener('click', e => { if (!e.target.closest('a')) tr.querySelector('a.pick').click(); }));
-const num = id => { const v = parseInt(String(document.getElementById(id).value).replace(/\D/g, ''), 10); return isNaN(v) ? 0 : v; };
-const v = document.getElementById('verdict');
-const sliders = [...document.querySelectorAll('.scale')];
-const N = 40;
-sliders.forEach(s => {
-  const box = s.querySelector('.ticks'), li = +s.dataset.lim / +s.dataset.max * N;
-  s.ticks = []; s.needle = s.querySelector('.needle');
-  for (let i = 0; i <= N; i++) {
-    const k = document.createElement('i');
-    k.style.setProperty('--i', i);
-    if (i === li) k.className = 'lim'; else if (i % 10 === 0) k.className = 'maj';
-    box.appendChild(k); s.ticks.push(k);
-  }
+
+/* Questions open and close smoothly. */
+document.querySelectorAll('.qa').forEach(q => {
+  const sm = q.querySelector('summary'), p = q.querySelector('p');
+  sm.addEventListener('click', e => {
+    if (still.matches || !p.animate) return;
+    e.preventDefault();
+    if (q.dataset.busy) return;
+    q.dataset.busy = '1';
+    const opening = !q.open;
+    if (opening) q.open = true;
+    const h = p.offsetHeight, pb = getComputedStyle(p).paddingBottom, shut = { height: '0px', paddingBottom: '0px', opacity: 0 }, full = { height: h + 'px', paddingBottom: pb, opacity: 1 };
+    p.style.overflow = 'hidden';
+    const an = p.animate(opening ? [shut, full] : [full, shut], { duration: opening ? 420 : 280, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    an.onfinish = () => { if (!opening) q.open = false; p.style.overflow = ''; delete q.dataset.busy; if (window.ScrollTrigger) ScrollTrigger.refresh(); };
+  });
 });
-const draw = (s, p, lit) => {
-  s.needle.style.transform = 'translateX(' + p + '%)';
-  const n = lit ? Math.floor(p * N / 100 + 1e-6) : -1, li = +s.dataset.lim / +s.dataset.max * N;
-  s.ticks.forEach((k, i) => { k.classList.toggle('on', i <= n); k.classList.toggle('hot', i <= n && i >= li); });
+
+/* Snelle check: two dials. 60 ticks over 270 degrees, the limit at the top, a knob you can turn. */
+const NS = 'http://www.w3.org/2000/svg', N = 60, A0 = 135, SW = 270, CX = 150, CY = 150;
+const pt = (a, r) => [CX + r * Math.cos(a * Math.PI / 180), CY + r * Math.sin(a * Math.PI / 180)];
+const mk = (tag, at, parent) => { const x = document.createElementNS(NS, tag); for (const k in at) x.setAttribute(k, at[k]); parent.appendChild(x); return x; };
+const num = id => { const v = parseInt(String(document.getElementById(id).value).replace(/\D/g, ''), 10); return isNaN(v) ? 0 : v; };
+const gauges = [...document.querySelectorAll('.gauge')];
+gauges.forEach(g => {
+  const max = +g.dataset.max, lim = +g.dataset.lim, li = Math.round(lim / max * N);
+  const svg = mk('svg', { viewBox: '0 0 300 286', 'aria-hidden': 'true', focusable: 'false' }, g);
+  g.ticks = [];
+  for (let i = 0; i <= N; i++) {
+    const a = A0 + SW * i / N, maj = i % 15 === 0, l = i === li, [x1, y1] = pt(a, 138), [x2, y2] = pt(a, l ? 110 : maj ? 120 : 127);
+    g.ticks.push(mk('line', { x1: x1.toFixed(2), y1: y1.toFixed(2), x2: x2.toFixed(2), y2: y2.toFixed(2), class: 'tk' + (l ? ' lim' : maj ? ' maj' : '') }, svg));
+  }
+  const [x0, y0] = pt(A0, 138), [x9, y9] = pt(A0 + SW, 138), [xl, yl] = pt(A0 + SW * li / N, 94);
+  mk('text', { x: x0.toFixed(1), y: (y0 + 26).toFixed(1), 'text-anchor': 'middle', class: 'lbl' }, svg).textContent = '0';
+  mk('text', { x: x9.toFixed(1), y: (y9 + 26).toFixed(1), 'text-anchor': 'middle', class: 'lbl' }, svg).textContent = g.dataset.top;
+  mk('text', { x: xl.toFixed(1), y: (yl + 4).toFixed(1), 'text-anchor': 'middle', class: 'lbl lim' }, svg).textContent = 'grens';
+  g.knob = mk('g', { class: 'knob' }, svg);
+  mk('circle', { cx: CX + 132, cy: CY, r: 13, class: 'halo' }, g.knob);
+  mk('circle', { cx: CX + 132, cy: CY, r: 7 }, g.knob);
+  g.dial = g.closest('.dial'); g.delta = g.dial.querySelector('.delta');
+});
+const turn = (g, f, lit) => {
+  g.knob.style.transform = 'rotate(' + (A0 + SW * f) + 'deg)';
+  const n = lit ? Math.floor(f * N + 1e-6) : -1, li = Math.round(+g.dataset.lim / +g.dataset.max * N);
+  g.ticks.forEach((k, i) => { k.classList.toggle('on', i <= n); k.classList.toggle('hot', i <= n && i >= li); });
 };
-const paint = (s, val) => {
-  const max = +s.dataset.max, p = Math.min(100, val / max * 100), past = val >= +s.dataset.lim;
-  draw(s, p, val > 0);
-  s.setAttribute('aria-valuenow', Math.min(val, max));
-  s.setAttribute('aria-valuetext', fmt(val) + ' ' + s.dataset.unit);
-  if (s.classList.contains('past') !== past) {
-    s.classList.toggle('past', past);
-    if (s.classList.contains('drag')) {
-      s.classList.remove('hit'); void s.offsetWidth; s.classList.add('hit');
-      if (past && navigator.vibrate) navigator.vibrate(12);
-    }
+const paint = (g, val) => {
+  const max = +g.dataset.max, lim = +g.dataset.lim, past = val >= lim;
+  turn(g, Math.min(1, val / max), val > 0);
+  g.setAttribute('aria-valuenow', Math.min(val, max));
+  g.setAttribute('aria-valuetext', fmt(val) + ' ' + g.dataset.unit);
+  g.delta.textContent = !val ? 'grens ' + fmt(lim) : val === lim ? 'precies op de grens' : past ? fmt(val - lim) + ' boven de grens' : fmt(lim - val) + ' onder de grens';
+  if (g.dial.classList.contains('past') !== past) {
+    g.dial.classList.toggle('past', past);
+    if (past && g.classList.contains('drag') && navigator.vibrate) navigator.vibrate(12);
   }
 };
-const show = (cls, title, text) => { v.className = 'verdict ' + cls; v.innerHTML = '<strong>' + title + '</strong>' + text; };
+const v = document.getElementById('verdict'), dials = document.querySelector('.dials');
+const sums = { kwh: document.querySelector('[data-sum="kwh"]'), gas: document.querySelector('[data-sum="gas"]') };
+const days = Math.ceil((new Date(2027, 11, 1) - new Date().setHours(0, 0, 0, 0)) / 864e5);
+const left = days > 0 ? ' (nog ' + fmt(days) + ' dagen)' : '';
+const row = (name, val, lim, unit) => val ? '<li><b>' + name + '</b> ' + fmt(val) + ' ' + unit + ', ' + (val >= lim ? (val === lim ? 'precies op de grens' : fmt(val - lim) + ' boven de grens') : Math.round(val / lim * 100) + '% van de grens') + '</li>' : '';
 const go = () => {
   const k = num('kwh'), g = num('gas');
   st.kwh = k; st.gas = g; compose();
-  paint(sliders[0], k); paint(sliders[1], g);
-  if (!k && !g) return show('', 'Nog niets ingevuld', 'Uw uitslag verschijnt hier.');
-  if (k >= 50000 || g >= 25000) return show('yes', 'De informatieplicht geldt waarschijnlijk voor u.', 'Nog niet gemeld over 2023? Regel het dan snel. <a href="#contact">Vraag de gratis check aan</a>');
-  if (k >= 40000 || g >= 20000) return show('', 'U zit dicht bij de grens.', 'Eigen zonnestroom of een ander jaar kan het verschil maken. <a href="#contact">Laat het gratis nakijken</a>');
-  show('', 'Waarschijnlijk geldt de plicht niet voor u.', 'Twijfelt u, of heeft u meerdere locaties? <a href="#contact">Stuur gerust uw jaarafrekening</a>');
+  paint(gauges[0], k); paint(gauges[1], g);
+  sums.kwh.textContent = k ? fmt(k) + ' kWh' : 'nog leeg';
+  sums.gas.textContent = g ? fmt(g) + ' m³' : 'nog leeg';
+  const rows = '<ul>' + row('Stroom', k, 50000, 'kWh') + row('Gas', g, 25000, 'm³') + '</ul>';
+  if (!k && !g) { v.className = 'verdict'; v.innerHTML = '<strong>Nog niets ingevuld</strong><p>Typ uw verbruik of draai aan een meter. Hier ziet u meteen wat het voor u betekent.</p>'; return; }
+  if (k >= 50000 || g >= 25000) { v.className = 'verdict yes'; v.innerHTML = '<span class="tag">Boven de grens</span><strong>Dan moet u melden bij RVO.</strong>' + rows + '<p>Nog niet gemeld over 2023? Doe dat zo snel mogelijk. De volgende ronde sluit op 1 december 2027' + left + '.</p><div class="cta"><a class="btn btn-g" href="#contact">Vraag de gratis check aan</a><small>Uw cijfers staan dan al in uw bericht.</small></div>'; return; }
+  if (k >= 40000 || g >= 20000) { v.className = 'verdict near'; v.innerHTML = '<span class="tag">Dicht bij de grens</span><strong>U zit net onder de grens.</strong>' + rows + '<p>Heeft u zonnepanelen? Zonnestroom die u zelf gebruikt telt mee. Ook een tweede aansluiting op dezelfde locatie kan het verschil maken.</p><div class="cta"><a class="btn btn-g" href="#contact">Laat het gratis nakijken</a></div>'; return; }
+  v.className = 'verdict no'; v.innerHTML = '<span class="tag">Onder de grens</span><strong>Waarschijnlijk hoeft u niet te melden.</strong>' + rows + '<p>Heeft u meer locaties, of twijfelt u? Stuur gerust uw jaarafrekening, dan kijken we het gratis na.</p><div class="cta"><a class="btn btn-2" href="#contact">Stuur uw jaarafrekening</a></div>';
 };
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  dials.dataset.on = b.dataset.show;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+}));
 let fresh = true;
 const calm = () => { fresh = false; };
 ['kwh', 'gas'].forEach(id => {
   const el = document.getElementById(id);
   el.addEventListener('input', () => { calm(); const n = num(id); el.value = n ? fmt(n) : ''; go(); });
 });
-sliders.forEach(s => {
-  const id = s.dataset.for, inp = document.getElementById(id), max = +s.dataset.max, step = +s.dataset.step;
+gauges.forEach(g => {
+  const id = g.dataset.for, max = +g.dataset.max, step = +g.dataset.step, inp = document.getElementById(id);
   const put = n => { n = Math.max(0, Math.min(max, Math.round(n / step) * step)); inp.value = n ? fmt(n) : ''; go(); };
-  const at = x => { const r = s.getBoundingClientRect(); return (x - r.left - 1) / (r.width - 2) * max; };
-  let t = null;
-  s.addEventListener('pointerdown', e => {
-    if (e.button > 0) return;
-    calm();
-    t = { id: e.pointerId, x: e.clientX, y: e.clientY, on: e.pointerType === 'mouse' };
-    if (t.on) { e.preventDefault(); s.focus({ preventScroll: true }); s.setPointerCapture(e.pointerId); s.classList.add('drag'); put(at(e.clientX)); }
+  const geo = (x, y) => { const r = g.getBoundingClientRect(), s = r.width / 300; return { dx: x - r.left - CX * s, dy: y - r.top - CY * s, s }; };
+  let last = 0, t = null;
+  const frac = (x, y) => {
+    const { dx, dy } = geo(x, y);
+    let rel = (Math.atan2(dy, dx) * 180 / Math.PI - A0 + 720) % 360;
+    if (rel > SW) rel = rel - SW < 45 ? (last < 0.1 ? 0 : SW) : (last > 0.9 ? SW : 0);
+    return (last = rel / SW);
+  };
+  const ring = (x, y) => { const { dx, dy, s } = geo(x, y); return Math.hypot(dx, dy) > 86 * s; };
+  /* Mouse: grab the ring and turn it. Touch: swipe sideways anywhere on the dial (right is more),
+     up and down still scrolls the page; a tap on the ring jumps there. */
+  const box = g.dial;
+  box.addEventListener('pointerdown', e => {
+    const mouse = e.pointerType === 'mouse';
+    if (e.button > 0 || (mouse && (e.target === inp || !ring(e.clientX, e.clientY)))) return;
+    calm(); last = num(id) / max;
+    t = { id: e.pointerId, x: e.clientX, y: e.clientY, mouse, on: mouse, v0: Math.min(num(id), max) };
+    if (mouse) { e.preventDefault(); g.focus({ preventScroll: true }); g.setPointerCapture(e.pointerId); g.classList.add('drag'); put(frac(e.clientX, e.clientY) * max); }
   });
-  s.addEventListener('pointermove', e => {
+  box.addEventListener('pointermove', e => {
     if (!t || e.pointerId !== t.id) return;
     if (!t.on) {
       const dx = Math.abs(e.clientX - t.x), dy = Math.abs(e.clientY - t.y);
       if (dx < 6 || dx < dy) return;
-      t.on = true; s.setPointerCapture(e.pointerId); s.classList.add('drag');
+      t.on = true; g.setPointerCapture(e.pointerId); g.classList.add('drag');
     }
-    put(at(e.clientX));
+    put(t.mouse ? frac(e.clientX, e.clientY) * max : t.v0 + (e.clientX - t.x) / (g.getBoundingClientRect().width * 0.9) * max);
   });
   const end = e => {
     if (!t || e.pointerId !== t.id) return;
-    if (e.type === 'pointerup' && !t.on) put(at(e.clientX));
-    t = null; s.classList.remove('drag');
+    if (e.type === 'pointerup' && !t.on && ring(e.clientX, e.clientY)) put(frac(e.clientX, e.clientY) * max);
+    t = null; g.classList.remove('drag');
   };
-  s.addEventListener('pointerup', end);
-  s.addEventListener('pointercancel', end);
-  s.addEventListener('keydown', e => {
+  box.addEventListener('pointerup', end);
+  box.addEventListener('pointercancel', end);
+  g.addEventListener('keydown', e => {
     const d = { ArrowRight: step, ArrowUp: step, ArrowLeft: -step, ArrowDown: -step, PageUp: max / 10, PageDown: -max / 10 }[e.key];
     let n;
     if (d) n = Math.min(num(id), max) + d;
@@ -332,8 +447,10 @@ sliders.forEach(s => {
     e.preventDefault(); calm(); put(n);
   });
 });
-const first = sliders[0];
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+go();
+/* The first time the dial comes into view, the knob turns up and back once, to show it can move. */
+const first = gauges[0];
+if (!still.matches && 'IntersectionObserver' in window) {
   const seen = new IntersectionObserver(es => {
     if (!es.some(e => e.isIntersecting)) return;
     seen.disconnect();
@@ -343,15 +460,15 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
       let t0 = 0;
       const tick = now => {
         t0 = t0 || now;
-        const f = Math.min(1, (now - t0) / 1700);
+        const f = Math.min(1, (now - t0) / 1800);
         if (!fresh || f >= 1) { first.classList.remove('demo'); paint(first, num('kwh')); return; }
-        const p = 36 * Math.sin(Math.PI * f) ** 2;
-        draw(first, p, p > 0.5);
+        const p = 0.42 * Math.sin(Math.PI * f) ** 2;
+        turn(first, p, p > 0.01);
         requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
-    }, 600);
-  }, { threshold: 1 });
+    }, 500);
+  }, { threshold: 0.9 });
   seen.observe(first);
 }
 }
