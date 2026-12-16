@@ -19,6 +19,7 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scrollbar-color:var(--ink) var(--tone);scroll-behavior:smooth}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--text);font-size:var(--fs-body);line-height:1.55;font-kerning:normal;-webkit-font-smoothing:antialiased;caret-color:var(--ink);overflow-x:clip}
 ::selection{background:var(--sun);color:var(--ink)}
