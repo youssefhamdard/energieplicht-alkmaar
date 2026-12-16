@@ -43,6 +43,9 @@
   /* Numbers count up when they come into view. */
   const counters = [...document.querySelectorAll('[data-count]')].map(el => {
     const to = +el.dataset.count, o = { v: 0 };
+    /* Screen readers and search engines get the real figure, never the 0 the animation starts from. */
+    const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = el.textContent;
+    el.before(sr); el.setAttribute('aria-hidden', 'true');
     const out = () => { el.textContent = Math.round(o.v).toLocaleString('nl-NL'); };
     out();
     return () => G.to(o, { v: to, duration: to > 100 ? 1.8 : 1.1, ease: 'power3.out', onUpdate: out,
