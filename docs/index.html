@@ -57,18 +57,18 @@
     </div>
     <form class="calc rv" style="--d:2" onsubmit="return false" aria-labelledby="calc-title">
       <h3 id="calc-title">Snelle check</h3>
-      <p>Vul het verbruik van één locatie in. U ziet meteen waar u staat.</p>
+      <p>Typ het verbruik van één locatie, of schuif de balk naar links of rechts. U ziet meteen waar u staat.</p>
       <div class="field">
         <label for="kwh">Stroom per jaar <span>kWh</span></label>
         <input id="kwh" type="text" inputmode="numeric" autocomplete="off" placeholder="bijv. 62.000">
-        <div class="bar"><i id="kwhBar"></i></div>
-        <div class="bar-l"><span>0</span><span>grens 50.000</span></div>
+        <div class="slide hint" id="kwhS" role="slider" tabindex="0" aria-label="Stroom per jaar in kWh" aria-valuemin="0" aria-valuemax="100000" aria-valuenow="0" aria-valuetext="0 kWh" data-for="kwh" data-max="100000" data-step="500" data-lim="50000" data-unit="kWh"><span class="track"><i class="fill"></i><i class="plus"></i></span><span class="tick"></span><span class="knob"></span></div>
+        <div class="bar-l" aria-hidden="true"><span>0</span><span class="lim">grens 50.000</span><span>100.000+</span></div>
       </div>
       <div class="field">
         <label for="gas">Gas per jaar <span>m³</span></label>
         <input id="gas" type="text" inputmode="numeric" autocomplete="off" placeholder="bijv. 18.000">
-        <div class="bar"><i id="gasBar"></i></div>
-        <div class="bar-l"><span>0</span><span>grens 25.000</span></div>
+        <div class="slide" id="gasS" role="slider" tabindex="0" aria-label="Gas per jaar in m³" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="0" aria-valuetext="0 m³" data-for="gas" data-max="50000" data-step="250" data-lim="25000" data-unit="m³"><span class="track"><i class="fill"></i><i class="plus"></i></span><span class="tick"></span><span class="knob"></span></div>
+        <div class="bar-l" aria-hidden="true"><span>0</span><span class="lim">grens 25.000</span><span>50.000+</span></div>
       </div>
       <div class="verdict" id="verdict" aria-live="polite"><strong>Nog niets ingevuld</strong>Uw uitslag verschijnt hier.</div>
       <p class="note small">Een snelle indicatie. Er zijn uitzonderingen, bijvoorbeeld voor laadpalen en een woning op dezelfde meter. In de gratis check kijken we het precies na. Wat u invult blijft in uw browser.</p>
@@ -93,7 +93,7 @@
     <div>
       <h2 class="rv">Voor wie</h2>
       <p class="lead rv" style="--d:1">Bedrijven met koeling, ovens of lange openingstijden komen snel boven de grens.</p>
-      <figure class="pic rv" style="--d:2"><img src="img/bakkerij.jpg" width="1200" height="800" loading="lazy" alt="Brood en gebak in de schappen van een bakkerij met warme verlichting"></figure>
+      <figure class="pic rv" style="--d:2"><img src="img/kaaswinkel.jpg" width="1000" height="1000" loading="lazy" alt="Kaaswinkel met kaaswielen op houten planken boven een gekoelde toonbank vol kaas"></figure>
     </div>
     <ul class="trades"><li class="rv" style="--d:0">Supermarkten</li><li class="rv" style="--d:1">Slagers</li><li class="rv" style="--d:2">Bakkerijen</li><li class="rv" style="--d:3">Restaurants</li><li class="rv" style="--d:0">Hotels</li><li class="rv" style="--d:1">Garages</li><li class="rv" style="--d:2">Werkplaatsen</li><li class="rv" style="--d:3">Sportscholen</li><li class="rv" style="--d:0">Zwembaden</li><li class="rv" style="--d:1">Kantoren</li><li class="rv" style="--d:2">Praktijken</li><li class="rv" style="--d:3">Kwekers</li><li class="rv" style="--d:0">Loodsen</li><li class="rv" style="--d:1">Winkels met koeling</li></ul>
   </div>
@@ -188,7 +188,7 @@
   <div class="f-legal">
     <p>Energieplicht Alkmaar is een handelsnaam van Hamu Distribution · Noordermarktbond 31, 1723 LR Noord-Scharwoude · KvK 42237506 · Btw-id NL005598300B83 · <a href="mailto:energieplichtalkmaar@gmail.com">energieplichtalkmaar@gmail.com</a></p>
     <p>Energieplicht Alkmaar is een onafhankelijk adviesbedrijf en niet verbonden aan RVO, de gemeente of de omgevingsdienst. De melding kunt u ook zelf doen via rvo.nl.</p>
-    <p>Foto's: <a href="https://commons.wikimedia.org/wiki/File:Alkmaar,_Oude_Gracht_92tm124_met_RM7355%2B6_IMG_3522_2024-06-24_16.23.jpg" rel="noopener">gracht</a> en <a href="https://commons.wikimedia.org/wiki/File:Alkmaar,_de_Accijnstoren_RM7177_IMG_3546_2024-06-24_16.49.jpg" rel="noopener">Accijnstoren</a> in Alkmaar door Michielverbeek, via Wikimedia Commons onder <a href="https://creativecommons.org/licenses/by/4.0/deed.nl" rel="license noopener">CC BY 4.0</a>, bijgesneden. <a href="https://www.pexels.com/photo/row-of-electricity-meters-11924298/" rel="noopener">Meters</a> en <a href="https://www.pexels.com/photo/artisan-bakery-interior-with-freshly-baked-bread-29380155/" rel="noopener">bakkerij</a> via Pexels.</p>
+    <p>Foto's: <a href="https://commons.wikimedia.org/wiki/File:Alkmaar,_Oude_Gracht_92tm124_met_RM7355%2B6_IMG_3522_2024-06-24_16.23.jpg" rel="noopener">gracht</a> en <a href="https://commons.wikimedia.org/wiki/File:Alkmaar,_de_Accijnstoren_RM7177_IMG_3546_2024-06-24_16.49.jpg" rel="noopener">Accijnstoren</a> in Alkmaar door Michielverbeek, <a href="https://commons.wikimedia.org/wiki/File:Kastino_Marco_Mourits_DSCF4958.jpg" rel="noopener">kaaswinkel</a> door G.Lanting, via Wikimedia Commons onder <a href="https://creativecommons.org/licenses/by/4.0/deed.nl" rel="license noopener">CC BY 4.0</a>, bijgesneden. <a href="https://www.pexels.com/photo/row-of-electricity-meters-11924298/" rel="noopener">Meters</a> via Pexels.</p>
   </div>
 </div></footer>
 <script>
@@ -207,20 +207,93 @@ document.querySelectorAll('.prices tbody tr').forEach(tr => tr.addEventListener(
 const fmt = n => n.toLocaleString('nl-NL');
 const num = id => { const v = parseInt(String(document.getElementById(id).value).replace(/\D/g, ''), 10); return isNaN(v) ? 0 : v; };
 const v = document.getElementById('verdict');
-const bar = (id, val, lim) => { document.getElementById(id).style.width = Math.min(100, val / lim * 100) + '%'; };
+const sliders = [...document.querySelectorAll('.slide')];
+const paint = (s, val) => {
+  const max = +s.dataset.max, p = Math.min(100, val / max * 100), past = val >= +s.dataset.lim;
+  s.style.setProperty('--p', p);
+  s.style.setProperty('--o', Math.max(0, p - 50));
+  s.setAttribute('aria-valuenow', Math.min(val, max));
+  s.setAttribute('aria-valuetext', fmt(val) + ' ' + s.dataset.unit);
+  if (s.classList.contains('past') !== past) {
+    s.classList.toggle('past', past);
+    if (s.classList.contains('drag')) {
+      s.classList.remove('hit'); void s.offsetWidth; s.classList.add('hit');
+      if (past && navigator.vibrate) navigator.vibrate(12);
+    }
+  }
+};
 const show = (cls, title, text) => { v.className = 'verdict ' + cls; v.innerHTML = '<strong>' + title + '</strong>' + text; };
 const go = () => {
   const k = num('kwh'), g = num('gas');
-  bar('kwhBar', k, 50000); bar('gasBar', g, 25000);
+  paint(sliders[0], k); paint(sliders[1], g);
   if (!k && !g) return show('', 'Nog niets ingevuld', 'Uw uitslag verschijnt hier.');
   if (k >= 50000 || g >= 25000) return show('yes', 'De informatieplicht geldt waarschijnlijk voor u.', 'Nog niet gemeld over 2023? Regel het dan snel. <a href="#contact">Vraag de gratis check aan</a>');
   if (k >= 40000 || g >= 20000) return show('', 'U zit dicht bij de grens.', 'Eigen zonnestroom of een ander jaar kan het verschil maken. <a href="#contact">Laat het gratis nakijken</a>');
   show('', 'Waarschijnlijk geldt de plicht niet voor u.', 'Twijfelt u, of heeft u meerdere locaties? <a href="#contact">Stuur gerust uw jaarafrekening</a>');
 };
+const calm = () => sliders.forEach(s => s.classList.remove('hint'));
 ['kwh', 'gas'].forEach(id => {
   const el = document.getElementById(id);
-  el.addEventListener('input', () => { const n = num(id); el.value = n ? fmt(n) : ''; go(); });
+  el.addEventListener('input', () => { calm(); const n = num(id); el.value = n ? fmt(n) : ''; go(); });
 });
+sliders.forEach(s => {
+  const id = s.dataset.for, inp = document.getElementById(id), max = +s.dataset.max, step = +s.dataset.step;
+  const put = n => { n = Math.max(0, Math.min(max, Math.round(n / step) * step)); inp.value = n ? fmt(n) : ''; go(); };
+  const at = x => { const r = s.getBoundingClientRect(); return (x - r.left - 16) / (r.width - 32) * max; };
+  let t = null;
+  s.addEventListener('pointerdown', e => {
+    if (e.button > 0) return;
+    calm();
+    t = { id: e.pointerId, x: e.clientX, y: e.clientY, on: e.pointerType === 'mouse' };
+    if (t.on) { e.preventDefault(); s.focus({ preventScroll: true }); s.setPointerCapture(e.pointerId); s.classList.add('drag'); put(at(e.clientX)); }
+  });
+  s.addEventListener('pointermove', e => {
+    if (!t || e.pointerId !== t.id) return;
+    if (!t.on) {
+      const dx = Math.abs(e.clientX - t.x), dy = Math.abs(e.clientY - t.y);
+      if (dx < 6 || dx < dy) return;
+      t.on = true; s.setPointerCapture(e.pointerId); s.classList.add('drag');
+    }
+    put(at(e.clientX));
+  });
+  const end = e => {
+    if (!t || e.pointerId !== t.id) return;
+    if (e.type === 'pointerup' && !t.on) put(at(e.clientX));
+    t = null; s.classList.remove('drag');
+  };
+  s.addEventListener('pointerup', end);
+  s.addEventListener('pointercancel', end);
+  s.addEventListener('keydown', e => {
+    const d = { ArrowRight: step, ArrowUp: step, ArrowLeft: -step, ArrowDown: -step, PageUp: max / 10, PageDown: -max / 10 }[e.key];
+    let n;
+    if (d) n = Math.min(num(id), max) + d;
+    else if (e.key === 'Home') n = 0;
+    else if (e.key === 'End') n = max;
+    else return;
+    e.preventDefault(); calm(); put(n);
+  });
+});
+const first = sliders[0];
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const seen = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return;
+    seen.disconnect();
+    setTimeout(() => {
+      if (!first.classList.contains('hint') || num('kwh')) return;
+      first.classList.add('demo');
+      let t0 = 0;
+      const tick = now => {
+        t0 = t0 || now;
+        const f = Math.min(1, (now - t0) / 1500);
+        if (!first.classList.contains('hint') || f >= 1) { first.classList.remove('demo', 'hint'); paint(first, num('kwh')); return; }
+        first.style.setProperty('--p', 34 * Math.sin(Math.PI * f) ** 2);
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, 700);
+  }, { threshold: 1 });
+  seen.observe(first);
+}
 }
 </script>
 </body>

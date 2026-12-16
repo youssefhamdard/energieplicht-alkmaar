@@ -9,7 +9,7 @@ Website van Energieplicht Alkmaar (handelsnaam van Hamu Distribution, KvK 422375
 
 ## Foto's
 
-In `img/`. Gracht en Accijnstoren: Michielverbeek, Wikimedia Commons, CC BY 4.0. Meters en bakkerij: Pexels (vrij te gebruiken). De fotoregel onderaan elke pagina (`CREDITS` in `build.py`) moet blijven staan zolang de Commons-foto's op de site staan.
+In `img/`. Gracht en Accijnstoren: Michielverbeek, Wikimedia Commons, CC BY 4.0. Kaaswinkel: G.Lanting, Wikimedia Commons, CC BY 4.0 (bijgesneden, echte foto van een kaaswinkel in Breda). Meters: Pexels (vrij te gebruiken). De fotoregel onderaan elke pagina (`CREDITS` in `build.py`) moet blijven staan zolang de Commons-foto's op de site staan.
 
 ## Lettertypen
 
