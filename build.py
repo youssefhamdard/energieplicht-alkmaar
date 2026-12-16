@@ -11,18 +11,26 @@ def tel(n):  # 06 12345678 -> +31612345678
     if d.startswith("0"): d = "31" + d[1:]
     return d
 
+def ob(x):  # every character as an HTML entity: browsers show it normally, simple address harvesters miss it
+    return "".join(f"&#{ord(ch)};" for ch in x or "")
+
 email, phone, wa = c.get("email"), c.get("phone"), c.get("whatsapp") or c.get("phone")
+gc = (c.get("goatcounter") or "").strip()  # GoatCounter code, e.g. "energieplichtalkmaar"; empty = no analytics
 months = "januari februari maart april mei juni juli augustus september oktober november december".split()
 t = datetime.date.today()
-mail_href = f"mailto:{email}?subject=Gratis%20check%20informatieplicht" if email else "#contact"
+mail_href = f"{ob('mailto:' + email)}?subject=Gratis%20check%20informatieplicht" if email else "#contact"
 addr = ", ".join(x for x in [c.get("street"), c.get("postcode_city")] if x)
 V = {
-  "EMAIL_TXT": f'<a href="mailto:{e(email)}">{e(email)}</a>' if email else ph("e-mailadres"),
+  "EMAIL_TXT": f'<a href="{ob("mailto:" + email)}">{ob(email)}</a>' if email else ph("e-mailadres"),
   "PHONE_TXT": f'<a href="tel:+{tel(phone)}">{e(phone)}</a>' if phone else ph("telefoonnummer"),
-  "MAIL_BTN": f'<a class="btn" href="{e(mail_href)}">Mail uw jaarafrekening</a>',
-  "MAIL_BIG": (f'<a class="mail-big rv" href="{e(mail_href)}">{e(email.split("@")[0])}@<br>{e(email.split("@")[1])}</a>' if email and "@" in email else ph("e-mailadres")),
+  "MAIL_BTN": f'<a class="btn" href="{mail_href}">Mail uw jaarafrekening</a>',
+  "MAIL_BIG": (f'<a class="mail-big rv" href="{mail_href}">{ob(email.split("@")[0])}&#64;<br>{ob(email.split("@")[1])}</a>' if email and "@" in email else ph("e-mailadres")),
   "WA_BTN": f'<a class="btn btn-2" href="https://wa.me/{tel(wa)}?text=Hallo%2C%20ik%20wil%20graag%20een%20gratis%20check%20informatieplicht." target="_blank" rel="noopener">WhatsApp</a>' if wa else "",
   "DATE": f"{t.day} {months[t.month-1]} {t.year}",
+  "ANALYTICS": (f'<script data-goatcounter="https://{e(gc)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if gc else ""),
+  "SITE_PRIVACY": ("Deze website gebruikt geen cookies. Wij tellen bezoeken met GoatCounter: zonder cookies en zonder dat wij weten wie u bent. "
+                   if gc else "Deze website gebruikt geen cookies en geen trackers. ")
+                  + "De snelle check op de homepage rekent alleen in uw eigen browser; wat u invult wordt niet naar ons verstuurd.",
 }
 V["LOGO"] = '<a class="wordmark" href="index.html" aria-label="Energieplicht Alkmaar, naar de homepage">Energieplicht Alkmaar</a>'
 CREDITS = ('Foto\'s: <a href="https://commons.wikimedia.org/wiki/File:Alkmaar,_Oude_Gracht_92tm124_met_RM7355%2B6_IMG_3522_2024-06-24_16.23.jpg" rel="noopener">gracht</a> en '
@@ -49,7 +57,9 @@ if c.get("postcode_city"):
     m = re.match(r"(\d{4}\s?[A-Z]{2})\s+(.+)", c["postcode_city"])
     pc, city = (m.group(1), m.group(2)) if m else ("", c["postcode_city"])
     ld["address"] = {"@type": "PostalAddress", "streetAddress": c.get("street", ""), "postalCode": pc, "addressLocality": city, "addressCountry": "NL"}
-V["JSONLD"] = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
+jl = json.dumps(ld, ensure_ascii=False)
+if email: jl = jl.replace(email, email.replace("@", "\\u0040"))
+V["JSONLD"] = '<script type="application/ld+json">' + jl + "</script>"
 
 out = os.path.join(HERE, "docs"); os.makedirs(out, exist_ok=True)
 for f in os.listdir(os.path.join(HERE, "src")):
@@ -58,9 +68,15 @@ for f in os.listdir(os.path.join(HERE, "src")):
     left = re.findall(r"\{\{\w+\}\}", s)
     assert not left, (f, left)
     open(os.path.join(out, f), "w", encoding="utf-8").write(s)
-for f in ["style.css", "favicon.svg", "unbounded.woff2", "onest.woff2", "CNAME", "robots.txt", "sitemap.xml"]:
+for f in ["style.css", "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "unbounded.woff2", "onest.woff2", "CNAME", "robots.txt"]:
     shutil.copy(os.path.join(HERE, f), out)
-shutil.rmtree(os.path.join(out, "img"), ignore_errors=True)
-shutil.copytree(os.path.join(HERE, "img"), os.path.join(out, "img"))
+for d in ["img", "js"]:
+    shutil.rmtree(os.path.join(out, d), ignore_errors=True)
+    shutil.copytree(os.path.join(HERE, d), os.path.join(out, d))
+pages = ["", "privacy.html", "voorwaarden.html"]
+with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8") as sm:
+    sm.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+    for pg in pages: sm.write(f"  <url><loc>https://energieplichtalkmaar.nl/{pg}</loc><lastmod>{t.isoformat()}</lastmod></url>\n")
+    sm.write("</urlset>\n")
 if os.path.exists(os.path.join(out, "manrope.woff2")): os.remove(os.path.join(out, "manrope.woff2"))
 print("built", sorted(os.listdir(out)))
