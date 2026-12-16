@@ -124,6 +124,10 @@ section{padding:clamp(72px,8.5vw,136px) 0}
 .pick{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;background:var(--deep);color:var(--on-deep);font-weight:600;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s,transform .15s var(--ease)}
 .prices tr:hover .pick,.prices tr.on .pick{background:var(--sun);color:var(--ink)}
 .pick:active{transform:scale(.97)}
+.extras{list-style:none;display:flex;flex-wrap:wrap;gap:10px 40px;margin:0;padding:16px 22px;background:var(--tone);font-size:var(--fs-small);line-height:1.4;color:var(--ink-2)}
+.extras li{position:relative;padding-left:18px}
+.extras li::before{content:"";position:absolute;left:0;top:.45em;width:8px;height:8px;background:var(--ink)}
+.extras b{margin-left:4px;font-family:var(--display);font-weight:800;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;font-feature-settings:"locl" 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .choice{display:inline-block;background:var(--sun);color:var(--ink);padding:12px 18px;font-weight:600;margin:0 0 20px}
 .choice a{margin-left:6px}
@@ -207,6 +211,7 @@ footer .wrap{container-type:inline-size}
   .nav{gap:6px 16px;font-size:var(--fs-small)}
   .trades{grid-template-columns:minmax(0,1fr)}
   .pick{width:100%}
+  .extras{flex-direction:column;gap:8px;padding:16px 20px}
   .hero-row .btn,.contact .btn,.price .btn{width:100%}
   .lineup,.lineup tbody,.lineup tr,.lineup th,.lineup td{display:block;width:auto}
   .lineup th{padding:16px 0 2px}

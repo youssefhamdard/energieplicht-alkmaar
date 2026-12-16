@@ -17,7 +17,6 @@ t = datetime.date.today()
 mail_href = f"mailto:{email}?subject=Gratis%20check%20informatieplicht" if email else "#contact"
 addr = ", ".join(x for x in [c.get("street"), c.get("postcode_city")] if x)
 V = {
-  "NAME": e(c["name"]) if c.get("name") else ph("voornaam"),
   "EMAIL_TXT": f'<a href="mailto:{e(email)}">{e(email)}</a>' if email else ph("e-mailadres"),
   "PHONE_TXT": f'<a href="tel:+{tel(phone)}">{e(phone)}</a>' if phone else ph("telefoonnummer"),
   "MAIL_BTN": f'<a class="btn" href="{e(mail_href)}">Mail uw jaarafrekening</a>',
