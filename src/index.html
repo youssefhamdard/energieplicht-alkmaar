@@ -9,7 +9,6 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="onest.woff2" as="font" type="font/woff2" crossorigin>
 <script>{const d=document.documentElement;d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('gs');setTimeout(()=>{if(!window.gsapReady)d.classList.remove('gs')},3000)}}</script>
 <link rel="stylesheet" href="style.css">
@@ -33,10 +32,11 @@
 {{JSONLD}}
 </head>
 <body>
+{{LOGO_DEFS}}
 <a class="skip" href="#inhoud">Naar de inhoud</a>
 <header class="bar" id="bar">
   <div class="bar-in">
-    <a class="wordmark" href="#top"><span>Energieplicht</span> <span>Alkmaar</span></a>
+    {{LOGO_HOME}}
     <nav class="nav" id="menu" aria-label="Hoofdmenu">
       <a href="#check">Geldt het?</a>
       <a href="#werkwijze">Werkwijze</a>

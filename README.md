@@ -19,8 +19,12 @@ In `js/`: GSAP 3.15 met ScrollTrigger en SplitText (GreenSock "Standard No Charg
 
 In `img/`, telkens als AVIF, WebP en JPEG in meerdere breedtes (de browser kiest zelf). Gracht en Accijnstoren: Michielverbeek, Wikimedia Commons, CC BY 4.0. Kaaswinkel: G.Lanting, Wikimedia Commons, CC BY 4.0 (bijgesneden, echte foto van een kaaswinkel in Breda). Meters: Pexels (vrij te gebruiken). De fotoregel onderaan elke pagina (`CREDITS` in `build.py`) moet blijven staan zolang de Commons-foto's op de site staan.
 
-`img/og.jpg` is het plaatje dat verschijnt als iemand de link deelt (WhatsApp, LinkedIn). `favicon.svg`, `favicon-32.png` en `apple-touch-icon.png` zijn de icoontjes.
+`img/og.jpg` is het plaatje dat verschijnt als iemand de link deelt (WhatsApp, LinkedIn). `favicon.svg`, `favicon-32.png` en `apple-touch-icon.png` zijn de icoontjes. `img/logo-512.png` is het logo voor zoekmachines.
+
+## Logo
+
+Het eigen logo van Energieplicht Alkmaar staat als nette vectorbestanden in `brand/`: `logo.svg` (kleur, voor een lichte achtergrond), `logo-wit.svg` (voor een donkere achtergrond) en `logo-icoon.svg` (alleen het icoon). `build.py` leest `brand/logo.svg` en zet het logo in de kop, de voettekst en de grote naam onderaan. Nieuw logo? Vervang `brand/logo.svg` (zelfde opbouw met de vijf path-id's) en bouw opnieuw.
 
 ## Lettertypen
 
-Unbounded (koppen) en Onest (tekst), allebei SIL Open Font License, zelf gehost zodat de site niets bij Google ophaalt. Unbounded staat met `font-feature-settings: "locl" 0`, anders ziet de Nederlandse IJ eruit als een U.
+Onest (alle tekst), SIL Open Font License, zelf gehost zodat de site niets bij Google ophaalt. De naam in het logo is geen lettertype maar deel van het logo (SVG).

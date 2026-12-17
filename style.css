@@ -1,6 +1,5 @@
 /* Energieplicht Alkmaar. Design tokens and rules: see DESIGN.md.
-   Text: Onest (variable). Wordmark: Unbounded ExtraBold. Both self-hosted (SIL Open Font License). */
-@font-face{font-family:"Unbounded";src:url(unbounded.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
+   Text: Onest (variable), self-hosted (SIL Open Font License). Logo: inline SVG from brand/logo.svg. */
 @font-face{font-family:"Onest";src:url(onest.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 
 :root{
@@ -12,7 +11,7 @@
   --r-s:14px; --r-m:20px; --r-l:28px;
   --pad:clamp(20px,4vw,48px); --max:1240px; --sec:clamp(72px,9vw,136px); --bar:72px;
   --text:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --brand:"Unbounded","Arial Black",system-ui,sans-serif;
+  --logo-navy:#153254; --logo-green:#1cad74;
   --fs-s:.9375rem;
   --fs-b:clamp(1.0625rem,1rem + .2vw,1.125rem);
   --fs-l:clamp(1.1875rem,1.08rem + .45vw,1.375rem);
@@ -67,8 +66,16 @@ section{padding:var(--sec) 0}
 /* header: clear over the photo, solid once you scroll */
 .bar{position:fixed;inset:0 0 auto;z-index:30;color:var(--on-green);transition:background-color .35s var(--ease),color .35s var(--ease)}
 .bar-in{max-width:calc(var(--max) + var(--pad) * 2);height:var(--bar);margin:0 auto;padding:0 var(--pad);display:flex;align-items:center;gap:clamp(16px,2.6vw,40px)}
-.wordmark{font-family:var(--brand);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;font-feature-settings:"locl" 0;text-decoration:none;font-size:clamp(.875rem,.8rem + .3vw,1.0625rem);line-height:1;white-space:nowrap}
-.bar .wordmark{margin-right:auto}
+/* logo: the paths live once in .lg-defs; navy parts follow --lg-n and turn light on dark ground */
+.lg-defs{position:absolute;width:0;height:0;overflow:hidden}
+.logo{display:block;flex:none;line-height:0;border-radius:4px;--lg-n:var(--logo-navy);--lg-h:42px}
+.logo svg{display:block;height:var(--lg-h);width:calc(var(--lg-h) * var(--lg-r))}
+.lg-c{--lg-r:5.12}
+.lg-f{--lg-r:3.862}
+.lg-n{fill:var(--lg-n);transition:fill .35s var(--ease)}
+.lg-g{fill:var(--logo-green)}
+.bar .logo{margin-right:auto}
+.bar:not(.solid):not(.open) .logo,.dark .logo{--lg-n:var(--on-green)}
 .nav{display:flex;gap:clamp(18px,2.4vw,36px);font-weight:500}
 .nav a{text-decoration:none}
 .menu-btn{display:none;flex:none;width:44px;height:44px;margin-right:-10px;border:0;border-radius:999px;background:transparent;color:inherit;cursor:pointer;align-items:center;justify-content:center}
@@ -300,9 +307,12 @@ html:not(.js) .calc{display:none}
 .f-legal{margin-top:clamp(40px,5vw,64px);font-size:.875rem;color:var(--on-green-2)}
 .f-legal p{margin:0 0 8px;max-width:84ch}
 .foot .wrap{container-type:inline-size}
-/* the name as a logotype: decoration only, drawn from the attribute so it is not read twice */
-.f-name span::before{content:attr(data-t)}
-.f-name{margin:clamp(40px,6vw,80px) 0 -.18em -.03em;font-family:var(--brand);font-weight:800;text-transform:uppercase;font-feature-settings:"locl" 0;font-size:calc(100cqi / 16.5);line-height:1;letter-spacing:-.035em;white-space:nowrap;color:var(--green-3);transform-origin:0 100%}
+.foot-brand .logo{--lg-h:clamp(72px,6.4vw,92px)}
+/* the name in the logo's own letters as a quiet signature: decoration only (aria-hidden) */
+.f-name{margin:clamp(40px,6vw,80px) 0 0;fill:var(--green-3);transform-origin:0 100%}
+.f-name svg{display:block;width:100%;height:auto}
+.f-name .one{aspect-ratio:1821.3/108.2}
+.f-name .two{display:none;aspect-ratio:1110.4/252.7}
 
 /* privacy, terms, 404 */
 .sub{position:sticky;top:0;z-index:30;background:rgba(242,244,239,.9);-webkit-backdrop-filter:saturate(1.5) blur(16px);backdrop-filter:saturate(1.5) blur(16px)} /* taste-skill-ignore: the one sticky bar on this page */
@@ -400,8 +410,7 @@ a:not(.btn):not(.pick):active{opacity:.65}
   .hero-cta{flex-direction:column;align-items:stretch}
   .hero-facts{flex-direction:column;gap:8px;margin-top:28px}
   .bar-in{gap:12px}
-  .bar .wordmark,.sub .wordmark{font-size:.8125rem;line-height:1.1}
-  .bar .wordmark span,.sub .wordmark span{display:block}
+  .bar .logo,.sub .logo{--lg-h:32px}
   .bar .btn-s{min-height:40px;padding:0 16px}
   html:not(.js) .nav{display:none}
   .reasons{grid-template-columns:minmax(0,1fr)}
@@ -414,8 +423,18 @@ a:not(.btn):not(.pick):active{opacity:.65}
   .ask .cta{flex-direction:column;align-items:stretch}
   .foot-legal-links{gap:18px}
   .pick{width:100%}
-  .f-name{font-size:calc(100cqi / 10.5);line-height:.96}
-  .f-name span{display:block}
+  .foot-brand .logo svg{width:min(100%,340px);height:auto;aspect-ratio:1631/422.3}
+  .f-name .one{display:none}
+  .f-name .two{display:block}
+}
+@media (max-width:389px){
+  .bar-in{gap:10px}
+  .bar .btn-s{padding:0 14px}
+  .bar .logo,.sub .logo{--lg-h:30px}
+}
+@media (max-width:374px){
+  .bar .logo,.sub .logo{--lg-h:28px}
+  .sub .btn{padding:0 14px}
 }
 @media (max-width:359px){
   .bar .btn-s{display:none}

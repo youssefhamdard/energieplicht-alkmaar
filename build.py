@@ -37,7 +37,26 @@ V = {
                    if gc else "Deze website gebruikt geen cookies en geen trackers. ")
                   + "De snelle check op de homepage rekent alleen in uw eigen browser. Wat u daar invult, krijgen wij alleen als u het zelf in uw mail of WhatsApp-bericht naar ons stuurt.",
 }
-V["LOGO"] = '<a class="wordmark" href="index.html" aria-label="Energieplicht Alkmaar, naar de homepage"><span>Energieplicht</span> <span>Alkmaar</span></a>'
+# Logo: the owner's own logo, traced into clean vector paths (brand/logo.svg). Each page carries the paths
+# once, hidden (LOGO_DEFS), and every logo on the page re-uses them with <use>. Navy parts follow the
+# CSS variable --lg-n, so the same logo turns light on the dark photo and footer.
+lg = open(os.path.join(HERE, "brand", "logo.svg"), encoding="utf-8").read()
+LP = dict(re.findall(r'<path id="([\w-]+)" fill="[^"]+" d="([^"]+)"', lg))
+short = {"icoon-blauw": "ib", "icoon-groen": "ig", "energieplicht": "1", "alkmaar": "2", "energiebesparing-en-melding": "3"}
+assert set(LP) == set(short), sorted(LP)
+V["LOGO_DEFS"] = ('<svg class="lg-defs" aria-hidden="true" focusable="false"><defs>'
+                  + "".join(f'<path id="lg-{short[k]}" d="{d}"/>' for k, d in LP.items()) + "</defs></svg>")
+SVG = '<svg class="{c}" viewBox="{vb}" aria-hidden="true" focusable="false">{body}</svg>'
+# Compact: icon at 68% next to the two-line name. The small line "Energiebesparing & melding" is left out,
+# it cannot be read at header size. Numbers come from the traced outlines (see DESIGN.md, Logo).
+LOGO_C = SVG.format(c="lg-c", vb="0 30.9 1470.5 287.2", body=(
+    '<g transform="translate(-.48 30.16) scale(.68)"><use href="#lg-ib" class="lg-n"/><use href="#lg-ig" class="lg-g"/></g>'
+    '<g transform="translate(-161.23 0)"><use href="#lg-1" class="lg-n"/><use href="#lg-2" class="lg-g"/></g>'))
+LOGO_F = SVG.format(c="lg-f", vb="0.7 1.1 1631 422.3", body=(
+    '<use href="#lg-ib" class="lg-n"/><use href="#lg-ig" class="lg-g"/><use href="#lg-1" class="lg-n"/>'
+    '<use href="#lg-2" class="lg-g"/><use href="#lg-3" class="lg-n"/>'))
+V["LOGO"] = f'<a class="logo" href="index.html" aria-label="Energieplicht Alkmaar, naar de homepage">{LOGO_C}</a>'
+V["LOGO_HOME"] = f'<a class="logo" href="#top" aria-label="Energieplicht Alkmaar">{LOGO_C}</a>'
 CREDITS = ('Foto\'s: <a href="https://commons.wikimedia.org/wiki/File:Alkmaar,_Oude_Gracht_92tm124_met_RM7355%2B6_IMG_3522_2024-06-24_16.23.jpg" rel="noopener">gracht</a> en '
            '<a href="https://commons.wikimedia.org/wiki/File:Alkmaar,_de_Accijnstoren_RM7177_IMG_3546_2024-06-24_16.49.jpg" rel="noopener">Accijnstoren</a> in Alkmaar door Michielverbeek, '
            '<a href="https://commons.wikimedia.org/wiki/File:Kastino_Marco_Mourits_DSCF4958.jpg" rel="noopener">kaaswinkel</a> door G.Lanting, '
@@ -46,7 +65,7 @@ CREDITS = ('Foto\'s: <a href="https://commons.wikimedia.org/wiki/File:Alkmaar,_O
 V["FOOTER"] = f'''<footer class="foot dark"><div class="wrap">
   <div class="foot-top">
     <div class="foot-brand">
-      <a class="wordmark" href="index.html#top">Energieplicht Alkmaar</a>
+      <a class="logo" href="index.html#top" aria-label="Energieplicht Alkmaar">{LOGO_F}</a>
       <p>Wij regelen de informatieplicht energiebesparing voor ondernemers in Alkmaar en omgeving.</p>
     </div>
     <nav class="foot-nav" aria-label="Voettekst">
@@ -63,11 +82,12 @@ V["FOOTER"] = f'''<footer class="foot dark"><div class="wrap">
     <p>Energieplicht Alkmaar is een onafhankelijk adviesbedrijf en niet verbonden aan RVO, de gemeente of de omgevingsdienst. De melding kunt u ook zelf doen via rvo.nl.</p>
     <p>{CREDITS}</p>
   </div>
-  <div class="f-name" aria-hidden="true"><span data-t="Energieplicht"></span> <span data-t="Alkmaar"></span></div>
+  <div class="f-name" aria-hidden="true"><svg class="one" viewBox="531 47.4 1821.3 108.2"><use href="#lg-1"/><use href="#lg-2" transform="translate(1146.35 -146)"/></svg><svg class="two" viewBox="521.3 47.4 1110.4 252.7"><use href="#lg-1"/><use href="#lg-2"/></svg></div>
 </div></footer>'''
 ld = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Energieplicht Alkmaar",
       "url": "https://energieplichtalkmaar.nl/", "description": "Informatieplicht energiebesparing geregeld voor ondernemers in regio Alkmaar.",
-      "areaServed": ["Alkmaar", "Heiloo", "Castricum", "Bergen", "Dijk en Waard", "Langedijk"], "priceRange": "€249-€349"}
+      "areaServed": ["Alkmaar", "Heiloo", "Castricum", "Bergen", "Dijk en Waard", "Langedijk"], "priceRange": "€249-€349",
+      "logo": "https://energieplichtalkmaar.nl/img/logo-512.png", "image": "https://energieplichtalkmaar.nl/img/og.jpg"}
 if email: ld["email"] = email
 if phone: ld["telephone"] = "+" + tel(phone)
 if c.get("postcode_city"):
@@ -104,7 +124,7 @@ for f in os.listdir(os.path.join(HERE, "src")):
     assert not left, (f, left)
     for a in assets: s = s.replace('"' + a + '"', '"' + a + "?v=" + ver(a) + '"')
     open(os.path.join(out, f), "w", encoding="utf-8").write(s)
-for f in ["style.css", "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "unbounded.woff2", "onest.woff2", "CNAME", "robots.txt", "llms.txt"]:
+for f in ["style.css", "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "onest.woff2", "CNAME", "robots.txt", "llms.txt"]:
     shutil.copy(os.path.join(HERE, f), out)
 for d in ["img", "js"]:
     shutil.rmtree(os.path.join(out, d), ignore_errors=True)
@@ -114,5 +134,6 @@ with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8") as sm:
     sm.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for pg in pages: sm.write(f"  <url><loc>https://energieplichtalkmaar.nl/{pg}</loc><lastmod>{t.isoformat()}</lastmod></url>\n")
     sm.write("</urlset>\n")
-if os.path.exists(os.path.join(out, "manrope.woff2")): os.remove(os.path.join(out, "manrope.woff2"))
+for old in ["manrope.woff2", "unbounded.woff2"]:  # fonts the site no longer uses
+    if os.path.exists(os.path.join(out, old)): os.remove(os.path.join(out, old))
 print("built", sorted(os.listdir(out)))
