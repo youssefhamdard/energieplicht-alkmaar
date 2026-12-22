@@ -71,7 +71,7 @@
     tl.fromTo('.hero-photo img', { scale: 1.12 }, { scale: 1.02, duration: 2.6 }, 0);
     if (hs) tl.from(hs.words, { yPercent: 115, duration: 1.25, stagger: 0.07 }, 0.1);
     /* The lead paragraph comes in with CSS from the first paint (it is the largest text on a phone). */
-    tl.from(['.hero-cta', '.hero-alt', '.hero-facts'], { y: 26, opacity: 0, duration: 1.1, stagger: 0.07 }, 0.3)
+    tl.from(['.hero-cta', '.hero-alt'], { y: 26, opacity: 0, duration: 1.1, stagger: 0.07 }, 0.3)
       .from('.bar', { opacity: 0, duration: 0.9 }, 0.45);
     /* While the page scrolls away, the photo drifts and the text fades a little. */
     G.to('.hero-photo img', { yPercent: 7, scale: 1.08, ease: 'none',
@@ -89,18 +89,18 @@
       } });
     });
 
-    /* Why now: each tile rises, then its big figure comes up out of its line. */
-    document.querySelectorAll('.reasons li').forEach((li, i) => {
+    /* Why now: each row comes in, then its big figure rises out of its line. */
+    document.querySelectorAll('.reasons li').forEach(li => {
       const big = li.querySelector('.big');
       li.classList.remove('rv');
-      const t = G.timeline({ delay: (i % 2) * 0.1, scrollTrigger: { trigger: li, start: 'top 90%', once: true } });
+      const t = G.timeline({ scrollTrigger: { trigger: li, start: 'top 90%', once: true } });
       t.from(li, { y: 40, opacity: 0, duration: 1.1, ease })
         .from(big.firstChild, { yPercent: 110, duration: 1, ease }, 0.2)
         .from(li.querySelectorAll('h3, p:not(.big)'), { y: 16, opacity: 0, duration: 0.9, ease, stagger: 0.08 }, 0.35);
     });
     lockCounters();
 
-    /* How it goes: the yellow line draws across, the tiles follow it. */
+    /* How it goes: the yellow line draws across, the steps follow it. */
     const stair = document.querySelector('.stair');
     if (stair) {
       G.fromTo(stair, { '--draw': 0 }, { '--draw': 1, ease: 'none',
@@ -111,11 +111,6 @@
           scrollTrigger: { trigger: stair, start: 'top 82%', once: true } });
       });
     }
-
-    /* When: the timeline line grows as you read down. */
-    const tln = document.querySelector('.timeline');
-    if (tln) G.fromTo(tln, { '--draw': 0 }, { '--draw': 1, ease: 'none',
-      scrollTrigger: { trigger: tln, start: 'top 75%', end: 'bottom 60%', scrub: true } });
 
     /* Photos settle inside their frames as they pass through the screen. */
     document.querySelectorAll('.pic img').forEach(img => {
@@ -129,7 +124,7 @@
       scrollTrigger: { trigger: f.closest('.foot'), start: 'top bottom', end: 'bottom bottom', scrub: true } });
 
     /* Main buttons lean a little towards the pointer. */
-    if (fine) document.querySelectorAll('.hero .btn, .panel .btn').forEach(b => {
+    if (fine) document.querySelectorAll('.hero .btn').forEach(b => {
       const x = G.quickTo(b, 'x', { duration: 0.5, ease: 'power3.out' });
       const y = G.quickTo(b, 'y', { duration: 0.5, ease: 'power3.out' });
       b.addEventListener('pointermove', e => {

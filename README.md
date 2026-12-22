@@ -27,4 +27,4 @@ Het eigen logo van Energieplicht Alkmaar staat als nette vectorbestanden in `bra
 
 ## Lettertypen
 
-Onest (alle tekst), SIL Open Font License, zelf gehost zodat de site niets bij Google ophaalt. De naam in het logo is geen lettertype maar deel van het logo (SVG).
+Libre Franklin (alle tekst, `libre-franklin.woff2`: variabel 100–900, alleen de Latijnse tekens, versie 5.3.1 van Fontsource), SIL Open Font License 1.1, zelf gehost zodat de site niets bij Google ophaalt. De licentietekst staat ernaast in `libre-franklin-OFL.txt`. De naam in het logo is geen lettertype maar deel van het logo (SVG). Ontwerpregels: zie `DESIGN.md`.

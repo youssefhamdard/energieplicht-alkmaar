@@ -22,14 +22,17 @@ t = datetime.date.today()
 mail_body = "Hallo,\r\n\r\nIk wil graag een gratis check voor de informatieplicht.\r\nMijn jaarafrekening zit als bijlage bij deze mail.\r\n\r\nNaam:\r\nBedrijf:\r\nTelefoon:\r\n"
 mail_href = f"{ob('mailto:' + email)}?subject=Gratis%20check%20informatieplicht&amp;body={quote(mail_body)}" if email else "#contact"
 addr = ", ".join(x for x in [c.get("street"), c.get("postcode_city")] if x)
+# Icons for the wide message buttons: envelope, speech bubble, arrow (stroke icons, sized by CSS).
+IC_MAIL = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/></svg>'
+IC_WA = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.5l1-3.2A7.5 7.5 0 1 1 9.4 18z"/></svg>'
+IC_ARROW = '<svg class="ic arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5L19 12l-5.5 5.5"/></svg>'
 V = {
   "EMAIL_TXT": f'<a href="{ob("mailto:" + email)}">{ob(email.split("@")[0])}<wbr>{ob("@" + email.split("@")[1])}</a>' if email else ph("e-mailadres"),
   "PHONE_TXT": f'<a href="tel:+{tel(phone)}">{e(phone)}</a>' if phone else ph("telefoonnummer"),
-  "MAIL_BTN": f'<a class="btn" href="{mail_href}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/></svg>Mail uw jaarafrekening</a>',
-  "MAIL_BTN_T": f'<a class="btn btn-3" href="{ob("mailto:" + email)}?subject=Vraag%20over%20de%20informatieplicht"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/></svg>Mail ons</a>',
-  "MAIL_BIG": (f'<a class="mail-big rv" href="{mail_href}">{ob(email.split("@")[0])}&#64;<br>{ob(email.split("@")[1])}</a>' if email and "@" in email else ph("e-mailadres")),
-  "WA_BTN": f'<a class="btn btn-2" href="https://wa.me/{tel(wa)}?text=Hallo%2C%20ik%20wil%20graag%20een%20gratis%20check%20voor%20de%20informatieplicht." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.5l1-3.2A7.5 7.5 0 1 1 9.4 18z"/></svg>WhatsApp</a>' if wa else "",
-  "WA_BTN_G": f'<a class="btn btn-g" href="https://wa.me/{tel(wa)}?text=Hallo%2C%20ik%20heb%20een%20vraag%20over%20de%20informatieplicht." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.5l1-3.2A7.5 7.5 0 1 1 9.4 18z"/></svg>WhatsApp</a>' if wa else "",
+  "MAIL_BTN": f'<a class="wide-btn fill" href="{mail_href}">{IC_MAIL}<span>Mail uw jaarafrekening</span>{IC_ARROW}</a>',
+  "MAIL_BTN_T": f'<a class="wide-btn line" href="{ob("mailto:" + email)}?subject=Vraag%20over%20de%20informatieplicht">{IC_MAIL}<span>Mail ons</span>{IC_ARROW}</a>',
+  "WA_BTN": f'<a class="wide-btn line" href="https://wa.me/{tel(wa)}?text=Hallo%2C%20ik%20wil%20graag%20een%20gratis%20check%20voor%20de%20informatieplicht." target="_blank" rel="noopener">{IC_WA}<span>Stuur een WhatsApp</span>{IC_ARROW}</a>' if wa else "",
+  "WA_BTN_G": f'<a class="wide-btn fill" href="https://wa.me/{tel(wa)}?text=Hallo%2C%20ik%20heb%20een%20vraag%20over%20de%20informatieplicht." target="_blank" rel="noopener">{IC_WA}<span>WhatsApp ons</span>{IC_ARROW}</a>' if wa else "",
   "DATE": f"{t.day} {months[t.month-1]} {t.year}",
   "WA_INLINE": f'<a href="https://wa.me/{tel(wa)}?text=Hallo%2C%20ik%20wil%20graag%20een%20gratis%20check%20voor%20de%20informatieplicht." target="_blank" rel="noopener">{e(wa)}</a>' if wa else "",
   "ANALYTICS": (f'<script data-goatcounter="https://{e(gc)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if gc else ""),
@@ -124,7 +127,7 @@ for f in os.listdir(os.path.join(HERE, "src")):
     assert not left, (f, left)
     for a in assets: s = s.replace('"' + a + '"', '"' + a + "?v=" + ver(a) + '"')
     open(os.path.join(out, f), "w", encoding="utf-8").write(s)
-for f in ["style.css", "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "onest.woff2", "CNAME", "robots.txt", "llms.txt"]:
+for f in ["style.css", "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "libre-franklin.woff2", "libre-franklin-OFL.txt", "CNAME", "robots.txt", "llms.txt"]:
     shutil.copy(os.path.join(HERE, f), out)
 for d in ["img", "js"]:
     shutil.rmtree(os.path.join(out, d), ignore_errors=True)
@@ -134,6 +137,6 @@ with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8") as sm:
     sm.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for pg in pages: sm.write(f"  <url><loc>https://energieplichtalkmaar.nl/{pg}</loc><lastmod>{t.isoformat()}</lastmod></url>\n")
     sm.write("</urlset>\n")
-for old in ["manrope.woff2", "unbounded.woff2"]:  # fonts the site no longer uses
+for old in ["manrope.woff2", "unbounded.woff2", "onest.woff2"]:  # fonts the site no longer uses
     if os.path.exists(os.path.join(out, old)): os.remove(os.path.join(out, old))
 print("built", sorted(os.listdir(out)))
