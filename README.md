@@ -4,8 +4,14 @@ Website van Energieplicht Alkmaar (handelsnaam van Hamu Distribution, KvK 422375
 
 - Teksten en opmaak: `src/*.html` (homepage, privacy, voorwaarden, 404) en `style.css`
 - Contactgegevens en instellingen: `config.json`
-- Bouwen: `python3 build.py` schrijft de site naar `docs/`, met `sitemap.xml` (datum van vandaag)
+- Bouwen: `python3 build.py` schrijft de site naar `docs/`, met `sitemap.xml` (per pagina de dag waarop de tekst in `src/` voor het laatst is gewijzigd, uit git)
 - GitHub Pages serveert de map `docs/` op de branch `main`. `docs/404.html` is de eigen foutpagina.
+
+## Vindbaar in Google en Bing
+
+- `robots.txt` laat alle zoekmachines toe en wijst naar `sitemap.xml`.
+- Google Search Console: zet de code uit de "HTML-tag" in `config.json` bij `"google_verification"` en bouw opnieuw. Laat de code daarna staan, anders vervalt de toegang.
+- IndexNow (Bing en andere, niet Google): de sleutel staat in `config.json` bij `"indexnow_key"`, de build zet het sleutelbestand in `docs/`. Na een wijziging melden: open `https://api.indexnow.org/indexnow?url=https://energieplichtalkmaar.nl/&key=SLEUTEL`.
 
 ## Bezoekers tellen (optioneel)
 

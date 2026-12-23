@@ -1,6 +1,6 @@
 """Fills src/*.html with config.json and writes the finished site to docs/.
 Empty config values show up as yellow [placeholders] so they are easy to spot."""
-import json, os, shutil, html, re, datetime, hashlib
+import json, os, shutil, html, re, datetime, hashlib, subprocess
 from urllib.parse import quote
 HERE = os.path.dirname(os.path.abspath(__file__))
 c = json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
@@ -19,6 +19,19 @@ email, phone, wa = c.get("email"), c.get("phone"), c.get("whatsapp") or c.get("p
 gc = (c.get("goatcounter") or "").strip()  # GoatCounter code, e.g. "energieplichtalkmaar"; empty = no analytics
 months = "januari februari maart april mei juni juli augustus september oktober november december".split()
 t = datetime.date.today()
+
+def changed(name):
+    """Day a page's own text last changed, from git. Today if it has unsaved changes or git is missing.
+    Google only trusts sitemap dates that are true, so a rebuild alone must not move them."""
+    git = lambda *a: subprocess.run(["git", "-C", HERE, *a, "--", "src/" + name], capture_output=True, text=True, check=True).stdout.strip()
+    try:
+        day = "" if git("status", "--porcelain") else git("log", "-1", "--format=%cs")
+    except (OSError, subprocess.CalledProcessError):
+        day = ""
+    return datetime.date.fromisoformat(day) if day else t
+
+upd = changed("privacy.html")
+gv = (c.get("google_verification") or "").strip()  # code from the Search Console "HTML tag"; must stay in place
 mail_body = "Hallo,\r\n\r\nIk wil graag een gratis check voor de informatieplicht.\r\nMijn jaarafrekening zit als bijlage bij deze mail.\r\n\r\nNaam:\r\nBedrijf:\r\nTelefoon:\r\n"
 mail_href = f"{ob('mailto:' + email)}?subject=Gratis%20check%20informatieplicht&amp;body={quote(mail_body)}" if email else "#contact"
 addr = ", ".join(x for x in [c.get("street"), c.get("postcode_city")] if x)
@@ -33,7 +46,8 @@ V = {
   "MAIL_BTN_T": f'<a class="wide-btn line" href="{ob("mailto:" + email)}?subject=Vraag%20over%20de%20informatieplicht">{IC_MAIL}<span>Mail ons</span>{IC_ARROW}</a>',
   "WA_BTN": f'<a class="wide-btn line" href="https://wa.me/{tel(wa)}?text=Hallo%2C%20ik%20wil%20graag%20een%20gratis%20check%20voor%20de%20informatieplicht." target="_blank" rel="noopener">{IC_WA}<span>Stuur een WhatsApp</span>{IC_ARROW}</a>' if wa else "",
   "WA_BTN_G": f'<a class="wide-btn fill" href="https://wa.me/{tel(wa)}?text=Hallo%2C%20ik%20heb%20een%20vraag%20over%20de%20informatieplicht." target="_blank" rel="noopener">{IC_WA}<span>WhatsApp ons</span>{IC_ARROW}</a>' if wa else "",
-  "DATE": f"{t.day} {months[t.month-1]} {t.year}",
+  "DATE": f"{upd.day} {months[upd.month-1]} {upd.year}",
+  "VERIFY": f'<meta name="google-site-verification" content="{e(gv)}">\n' if gv else "",
   "WA_INLINE": f'<a href="https://wa.me/{tel(wa)}?text=Hallo%2C%20ik%20wil%20graag%20een%20gratis%20check%20voor%20de%20informatieplicht." target="_blank" rel="noopener">{e(wa)}</a>' if wa else "",
   "ANALYTICS": (f'<script data-goatcounter="https://{e(gc)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if gc else ""),
   "SITE_PRIVACY": ("Deze website gebruikt geen cookies. Wij tellen bezoeken met GoatCounter. Dat werkt zonder cookies, en wij kunnen niet zien wie u bent. "
@@ -110,7 +124,10 @@ src_index = open(os.path.join(HERE, "src", "index.html"), encoding="utf-8").read
 strip = lambda x: html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
 faq = [{"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}}
        for q, a in re.findall(r'<details class="qa[^"]*"><summary>([^<]*)<svg.*?</summary><p>(.*?)</p></details>', src_index, re.S)]
-graph = [ld] + ([{"@type": "FAQPage", "mainEntity": faq}] if faq else [])
+# Tells Google which name to show above the link in the search results.
+site = {"@type": "WebSite", "name": "Energieplicht Alkmaar", "alternateName": "energieplichtalkmaar.nl",
+        "url": "https://energieplichtalkmaar.nl/", "inLanguage": "nl"}
+graph = [ld, site] + ([{"@type": "FAQPage", "mainEntity": faq}] if faq else [])
 jl = json.dumps({"@context": "https://schema.org", "@graph": [{k: v for k, v in x.items() if k != "@context"} for x in graph]}, ensure_ascii=False)
 if email: jl = jl.replace(email, email.replace("@", "\\u0040"))
 V["JSONLD"] = '<script type="application/ld+json">' + jl + "</script>"
@@ -132,10 +149,14 @@ for f in ["style.css", "favicon.svg", "favicon-32.png", "apple-touch-icon.png", 
 for d in ["img", "js"]:
     shutil.rmtree(os.path.join(out, d), ignore_errors=True)
     shutil.copytree(os.path.join(HERE, d), os.path.join(out, d))
+# IndexNow: the search engines behind it (Bing and others, not Google) read this file to check that a
+# "this page changed" message really comes from this site.
+if c.get("indexnow_key"):
+    with open(os.path.join(out, c["indexnow_key"] + ".txt"), "w", encoding="utf-8") as k: k.write(c["indexnow_key"])
 pages = ["", "privacy.html", "voorwaarden.html"]
 with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8") as sm:
     sm.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-    for pg in pages: sm.write(f"  <url><loc>https://energieplichtalkmaar.nl/{pg}</loc><lastmod>{t.isoformat()}</lastmod></url>\n")
+    for pg in pages: sm.write(f"  <url><loc>https://energieplichtalkmaar.nl/{pg}</loc><lastmod>{changed(pg or "index.html").isoformat()}</lastmod></url>\n")
     sm.write("</urlset>\n")
 for old in ["manrope.woff2", "unbounded.woff2", "onest.woff2"]:  # fonts the site no longer uses
     if os.path.exists(os.path.join(out, old)): os.remove(os.path.join(out, old))
